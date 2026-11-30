@@ -20,11 +20,10 @@ import DeleteInvoicePopup from './delete-invoice-popup'
 
 interface InvoicesTableProps {
   invoices: InvoiceType[]
-  isDealView?: boolean
   isLoading: boolean
 }
 
-export default function InvoicesTable({ invoices, isDealView = false, isLoading }: InvoicesTableProps) {
+export default function InvoicesTable({ invoices, isLoading }: InvoicesTableProps) {
   const [searchParams, setSearchParams] = useSearchParams()
   const { setSelectedKeys } = useInvoiceKeysStoreActions()
   const sortBy = searchParams.get('sortBy') || ''
@@ -64,12 +63,7 @@ export default function InvoicesTable({ invoices, isDealView = false, isLoading 
         key: 'id',
         render: (id: number, record: InvoiceType) => {
           return (
-            <Link
-              className="hover:text-blue-500"
-              rel="noopener noreferrer"
-              target={isDealView ? '_blank' : undefined}
-              to={`/invoices/details/${record.id}`}
-            >
+            <Link className="hover:text-blue-500" to={`/invoices/details/${record.id}`}>
               {record.invoice_prefix}-{id}
             </Link>
           )
@@ -204,7 +198,8 @@ export default function InvoicesTable({ invoices, isDealView = false, isLoading 
         render: (_: unknown, record: InvoiceType) => (
           <div>
             <If conditions={checkCapability(CAPABILITIES.INVOICE.UPDATE)}>
-              {record.status === INVOICE_STATUS.PAID || record.status === INVOICE_STATUS.PARTIALLY_PAID ? (
+              {record.status === INVOICE_STATUS.PAID ||
+              record.status === INVOICE_STATUS.PARTIALLY_PAID ? (
                 <Button disabled type="link">
                   <LuPenLine size={14} />
                 </Button>
@@ -225,7 +220,7 @@ export default function InvoicesTable({ invoices, isDealView = false, isLoading 
         width: 100
       }
     ],
-    [sortBy, sortOrder, isDealView, homeCurrencyData]
+    [sortBy, sortOrder, homeCurrencyData]
   )
   const handleRowSelectionChange = (selectedRowKeys: React.Key[]) => {
     setSelectedKeys(selectedRowKeys)

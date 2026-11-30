@@ -19,6 +19,7 @@ interface InvoiceResponseInput {
   deal?: DealInformation
   invoice: InvoiceType
   lineItems: LineItem[]
+  taxNotes?: string[]
 }
 
 export function mapInvoiceResponseToPreviewData({
@@ -26,7 +27,8 @@ export function mapInvoiceResponseToPreviewData({
   currencyData,
   deal,
   invoice,
-  lineItems
+  lineItems,
+  taxNotes
 }: InvoiceResponseInput): InvoicePreviewData {
   return {
     bottomSectionNotes: invoice.bottom_section_notes ?? [],
@@ -41,6 +43,7 @@ export function mapInvoiceResponseToPreviewData({
     invoicePrefix: invoice.invoice_prefix,
     invoiceTermKey: invoice.term_key,
     lineItems,
+    taxNotes,
     taxOption: invoice.tax_option as TaxOption,
     topSectionNotes: invoice.top_section_notes ?? []
   }

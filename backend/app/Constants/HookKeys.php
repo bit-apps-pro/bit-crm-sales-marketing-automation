@@ -461,4 +461,54 @@ class HookKeys
      * apply_filters(array $productData, array $itemData): array
      */
     public const LINE_ITEM_PRODUCT_DATA = 'bit_crm_line_item_product_data';
+
+    /**
+     * Notes printed under an invoice's tax rows that say why no VAT is charged
+     * ("Reverse charge", "Kleinunternehmer gemäß § 19 UStG"). Fired by
+     * InvoiceService::getInvoiceDetails(), so the invoice page, PDF, share
+     * page and client portal all show the same notes.
+     *
+     * apply_filters(string[] $notes, Invoice $invoice, array $lineItems): string[]
+     */
+    public const INVOICE_TAX_NOTES = 'bit_crm_invoice_tax_notes';
+
+    // -------------------------------------------------------------------------
+    // Invoice PDFs and emails: extension points implemented by the pro plugin
+    // (e-invoices: XML embedded in the PDF and attached to the email).
+    // -------------------------------------------------------------------------
+
+    /**
+     * Filters the mPDF config of an invoice or quote PDF before it is created.
+     * Fired by InvoicePdfService::createPdf() for every PDF: admin download,
+     * email, public link and client portal. $documentType is
+     * InvoicePdfService::DOCUMENT_INVOICE or DOCUMENT_QUOTE.
+     *
+     * apply_filters(array $config, string $documentType, InvoiceData $data): array
+     */
+    public const PDF_CONFIG = 'bit_crm_pdf_config';
+
+    /**
+     * Fires once the invoice or quote HTML is written and before the PDF is
+     * output, so a listener may embed files (SetAssociatedFiles) or metadata.
+     *
+     * do_action(Mpdf $mpdf, string $documentType, InvoiceData $data)
+     */
+    public const PDF_RENDERED = 'bit_crm_pdf_rendered';
+
+    /**
+     * Filters the files attached to an invoice email; the first one is the
+     * PDF. A listener that writes a file should write it inside $tempDir,
+     * which is deleted once the email is sent.
+     *
+     * apply_filters(string[] $attachments, Invoice $invoice, string $tempDir): string[]
+     */
+    public const INVOICE_EMAIL_ATTACHMENTS = 'bit_crm_invoice_email_attachments';
+
+    /**
+     * Fires after an invoice email was sent, with the files it carried
+     * (already deleted from disk) and the address it went to.
+     *
+     * do_action(Invoice $invoice, string[] $attachments, string $email)
+     */
+    public const INVOICE_EMAIL_SENT = 'bit_crm_invoice_email_sent';
 }

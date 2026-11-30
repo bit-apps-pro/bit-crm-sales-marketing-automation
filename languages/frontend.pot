@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
-"POT-Creation-Date: Thu Nov 12 2026 15:15:07 GMT+0600 (Bangladesh Standard "
+"POT-Creation-Date: Mon Nov 30 2026 18:00:23 GMT+0600 (Bangladesh Standard "
 "Time)\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -252,7 +252,7 @@ msgstr ""
 #: frontend/src/components/features/notes/internal/note-list-action-more.tsx:41
 #: frontend/src/pages/deal-settings/ui/stages/internal/stages-table.tsx:140
 #: frontend/src/pages/imap-settings/internal/imap-item-dropdown.tsx:48
-#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:38
+#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:45
 msgid "Edit"
 msgstr ""
 
@@ -286,7 +286,7 @@ msgstr ""
 #: frontend/src/pages/deals/internal/deal-bulk-operations/ui/delete-modal.tsx:38
 #: frontend/src/pages/imap-settings/internal/imap-item-dropdown.tsx:63
 #: frontend/src/pages/invoice-settings/internal/terms/ui/terms-table.tsx:52
-#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:59
+#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:67
 #: frontend/src/pages/invoices/shared/invoice-bulk-operations/ui/trash-modal.tsx:39
 #: frontend/src/pages/invoices/ui/delete-invoice-popup.tsx:22
 #: frontend/src/pages/lead/ui/actions.tsx:35
@@ -351,7 +351,7 @@ msgstr ""
 #: frontend/src/components/features/activity-feed/ui/activity-list-filter-page.tsx:16
 #: frontend/src/components/features/activity-feed/ui/activity-list-filter.tsx:9
 #: frontend/src/components/features/entity-emails/ui/emails-table.tsx:106
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:124
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:118
 #: frontend/src/pages/product-settings/product-settings.tsx:14
 #: frontend/src/pages/products/products.tsx:10
 #: frontend/src/pages/quotes/quotes.tsx:8
@@ -524,7 +524,7 @@ msgstr ""
 #: frontend/src/components/features/meetings/ui/meeting-form.tsx:98
 #: frontend/src/components/features/tasks/ui/task-form.tsx:84
 #: frontend/src/pages/invoice-create/ui/invoice-information.tsx:76
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:180
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:174
 msgid "Due Date"
 msgstr ""
 
@@ -773,7 +773,7 @@ msgstr ""
 
 #: frontend/src/components/features/attachment-gallery/ui/attachment-gallery-file.tsx:20
 #: frontend/src/components/features/attachment-gallery/ui/attachment-gallery-image.tsx:39
-#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:45
+#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:52
 #: frontend/src/public-invoice/ui/public-pay-card/internal/public-pay-card-header.tsx:22
 msgid "Download"
 msgstr ""
@@ -871,8 +871,8 @@ msgstr ""
 #: frontend/src/pages/data-management/internal/imports/ui/imports-table.tsx:76
 #: frontend/src/pages/data-management/internal/recycle-bin/ui/trash-table.tsx:114
 #: frontend/src/pages/deals/ui/deals-table.tsx:157
-#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:85
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:224
+#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:93
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:219
 #: frontend/src/pages/leads/ui/leads-columns.tsx:125
 #: frontend/src/pages/leads/ui/leads-table.tsx:147
 #: frontend/src/pages/products/products.tsx:11
@@ -1046,7 +1046,7 @@ msgstr ""
 
 #: frontend/src/components/features/deal-field-override-editor/deal-field-override-editor.tsx:67
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:24
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:98
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:92
 #: frontend/src/pages/quotes/quotes.tsx:7
 msgid "Deal Name"
 msgstr ""
@@ -1180,7 +1180,7 @@ msgid "Compose"
 msgstr ""
 
 #: frontend/src/components/features/entity-emails/ui/email-compose-drawer.tsx:131
-#: frontend/src/pages/Invoice/invoice.tsx:86
+#: frontend/src/pages/Invoice/invoice.tsx:88
 msgid "Send"
 msgstr ""
 
@@ -1251,7 +1251,7 @@ msgid "Type a valid email address to add it"
 msgstr ""
 
 #: frontend/src/components/features/entity-emails/ui/email-view.tsx:44
-#: frontend/src/pages/invoice-create/ui/business-information.tsx:16
+#: frontend/src/pages/invoice-create/ui/business-information.tsx:21
 #: frontend/src/pages/Invoice/ui/invoice-sender-receiver-preview.tsx:29
 msgid "From"
 msgstr ""
@@ -1313,7 +1313,7 @@ msgstr ""
 
 #: frontend/src/components/features/entity-overview/ui/entity-summary-info.tsx:81
 #: frontend/src/components/features/product-line-items/ui/product-line-items-table.tsx:89
-#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:63
+#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:67
 msgid "Price"
 msgstr ""
 
@@ -1622,7 +1622,7 @@ msgstr ""
 #: frontend/src/pages/deal/deal.tsx:179
 #: frontend/src/pages/deal/internal/deal-invoices/deal-invoices.tsx:51
 #: frontend/src/pages/invoice-create/shared/invoice-form-layout.tsx:83
-#: frontend/src/pages/Invoice/invoice.tsx:67
+#: frontend/src/pages/Invoice/invoice.tsx:69
 #: frontend/src/pages/invoices/invoices.tsx:49
 #: frontend/src/pages/Layout/ui/header/nav-items.ts:41
 msgid "Invoices"
@@ -2049,14 +2049,15 @@ msgid "Click \"Add Line Item\" to start adding products"
 msgstr ""
 
 #: frontend/src/components/features/product-line-items/shared/helpers.ts:45
-#: frontend/src/components/features/product-line-items/shared/helpers.ts:171
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:83
+#: frontend/src/components/features/product-line-items/shared/helpers.ts:211
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:87
 msgid "Tax"
 msgstr ""
 
-#: frontend/src/components/features/product-line-items/shared/helpers.ts:178
-#: frontend/src/components/features/product-line-items/shared/helpers.ts:188
-#: frontend/src/components/features/product-line-items/shared/helpers.ts:190
+#: frontend/src/components/features/product-line-items/shared/helpers.ts:142
+#: frontend/src/components/features/product-line-items/shared/helpers.ts:218
+#: frontend/src/components/features/product-line-items/shared/helpers.ts:228
+#: frontend/src/components/features/product-line-items/shared/helpers.ts:230
 msgid "Other tax"
 msgstr ""
 
@@ -2111,7 +2112,7 @@ msgid "No Tax"
 msgstr ""
 
 #: frontend/src/components/features/product-line-items/ui/product-line-items-table.tsx:73
-#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:51
+#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:55
 msgid "Item"
 msgstr ""
 
@@ -2130,35 +2131,54 @@ msgstr ""
 
 #: frontend/src/components/features/product-line-items/ui/product-line-items-table.tsx:150
 #: frontend/src/pages/data-management/internal/imports/ui/imports-table.tsx:39
-#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:100
 #: frontend/src/pages/Invoice/ui/invoice-payments-panel/internal/payment-summary.tsx:12
 #: frontend/src/public-invoice/ui/public-pay-card/internal/public-pay-summary.tsx:15
 msgid "Total"
 msgstr ""
 
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:68
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:21
+msgid "Percentage"
+msgstr ""
+
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:21
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:24
+#: frontend/src/pages/deals/internal/deals-kanban/ui/update-deal-stage-form.tsx:24
+#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:108
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:138
+#: frontend/src/pages/quotes/quotes.tsx:9
+msgid "Amount"
+msgstr ""
+
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:69
 msgid "%"
 msgstr ""
 
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:77
-msgid "Subtotal:"
-msgstr ""
-
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:83
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:92
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:79
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:97
 msgid "Included"
 msgstr ""
 
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:83
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:92
-msgid "Added"
-msgstr ""
-
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:101
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:108
 msgid "Gross Discount:"
 msgstr ""
 
-#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:130
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:144
+msgid "Taken off after tax, as on older invoices."
+msgstr ""
+
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:150
+msgid "Take it off before tax"
+msgstr ""
+
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:161
+msgid "Subtotal:"
+msgstr ""
+
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:172
+msgid "Net Subtotal:"
+msgstr ""
+
+#: frontend/src/components/features/product-line-items/ui/product-summary.tsx:181
 msgid "Grand Total:"
 msgstr ""
 
@@ -2583,6 +2603,45 @@ msgstr ""
 msgid "Add User"
 msgstr ""
 
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:19
+msgid "Send invoices as e-invoices"
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:21
+msgid "The same PDF, with data your customer's accounting software reads by itself."
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:28
+msgid "Contact person"
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:29
+msgid "e.g. Erika Mustermann"
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:32
+msgid "IBAN"
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:33
+msgid "e.g. DE02 1203 0000 0000 2020 51"
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:36
+msgid "Reason for invoices without VAT (optional)"
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:37
+msgid "e.g. Kleinunternehmer gemäß § 19 UStG"
+msgstr ""
+
+#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-e-invoicing-alert.tsx:42
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:130
+#: frontend/src/pages/invoice-settings/internal/prefix/prefix.tsx:65
+#: frontend/src/pages/invoice-settings/shared/notes-defaults-form.tsx:105
+msgid "Save Changes"
+msgstr ""
+
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-entities-alert.tsx:32
 #: frontend/src/pages/companies/internal/import-companies/ui/import-companies.tsx:166
 #: frontend/src/pages/companies/internal/import-companies/ui/import-companies.tsx:186
@@ -2744,13 +2803,6 @@ msgstr ""
 
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:23
 msgid "Phone"
-msgstr ""
-
-#: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:24
-#: frontend/src/pages/deals/internal/deals-kanban/ui/update-deal-stage-form.tsx:24
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:144
-#: frontend/src/pages/quotes/quotes.tsx:9
-msgid "Amount"
 msgstr ""
 
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:24
@@ -3052,7 +3104,7 @@ msgid "Preview form in Bit Form"
 msgstr ""
 
 #: frontend/src/pages/bit-form-settings/ui/bit-form-integration-panel.tsx:28
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:173
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:178
 #: frontend/src/pages/Invoice/ui/invoice-payments-panel/index.tsx:36
 #: frontend/src/pages/others-integrations-settings/ui/plugin-integration-card.tsx:79
 msgid "Retry"
@@ -3394,7 +3446,7 @@ msgstr ""
 #: frontend/src/pages/company/internal/company-overview/company-overview.tsx:134
 #: frontend/src/pages/contact/internal/contact-overview/contact-overview.tsx:132
 #: frontend/src/pages/deal/internal/deal-overview/deal-overview.tsx:252
-#: frontend/src/pages/Invoice/invoice.tsx:57
+#: frontend/src/pages/Invoice/invoice.tsx:59
 #: frontend/src/pages/lead/internal/lead-overview/lead-overview.tsx:133
 msgid "Timeline"
 msgstr ""
@@ -4333,7 +4385,7 @@ msgid "File size exceeds 2MB. Please choose a smaller file."
 msgstr ""
 
 #: frontend/src/pages/general-settings/internal/business-settings/ui/business-logo-upload.tsx:57
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:23
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:32
 #: frontend/src/pages/invoice-create/ui/invoice-logo.tsx:12
 #: frontend/src/pages/Invoice/ui/invoice-info-preview.tsx:30
 msgid "Business Logo"
@@ -4347,144 +4399,134 @@ msgstr ""
 msgid "Upload Logo"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:26
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:35
 msgid ""
 "Upload your business logo (PNG, JPG, SVG, max 2MB). Recommended size: "
 "200x200px"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:32
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:41
 msgid "Business Details"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:37
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:46
 #: frontend/src/pages/onboarding/ui/step-business-info.tsx:38
 msgid "Business Name"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:39
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:48
 #: frontend/src/pages/onboarding/ui/step-business-info.tsx:40
 msgid "Business name is required"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:41
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:50
 msgid "Enter business name"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:46
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:55
 msgid "Email Address"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:49
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:58
 msgid "Email is required"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:50
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:59
 msgid "Please enter a valid email"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:53
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:62
 msgid "business@example.com"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:56
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:65
 msgid "Mobile Number"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:57
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:66
 msgid "+1 (555) 111-2222"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:60
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:69
 msgid "Fax"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:61
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:70
 msgid "Enter fax number"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:64
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:73
 msgid "Phone Number"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:65
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:74
 msgid "+1 (555) 000-0000"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:68
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:77
 msgid "Website"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:69
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:78
 msgid "https://example.com"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:74
-#: frontend/src/pages/invoice-create/ui/business-information.tsx:65
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:208
-#: frontend/src/pages/Invoice/ui/invoice-sender-receiver-preview.tsx:69
-#: frontend/src/pages/Invoice/ui/invoice-sender-receiver-preview.tsx:94
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:83
+#: frontend/src/pages/invoice-create/ui/business-information.tsx:74
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:213
+#: frontend/src/pages/Invoice/ui/invoice-sender-receiver-preview.tsx:73
+#: frontend/src/pages/Invoice/ui/invoice-sender-receiver-preview.tsx:98
 msgid "Tax ID"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:76
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:85
 msgid "Your VAT, GST or other tax registration number. Printed on invoices."
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:78
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:87
 msgid "Enter tax ID"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:82
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:91
 msgid "Business Address"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:85
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:94
 msgid "Street Address"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:86
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:95
 msgid "Enter street address"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:89
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:98
 msgid "City"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:90
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:99
 msgid "Enter city"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:93
-#: frontend/src/pages/tax-settings/tax-settings.tsx:10
-msgid "State"
-msgstr ""
-
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:94
-msgid "Enter state"
-msgstr ""
-
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:97
-msgid "Zip/Postal Code"
-msgstr ""
-
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:98
-msgid "Enter zip code"
-msgstr ""
-
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:101
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:102
 #: frontend/src/pages/tax-settings/tax-settings.tsx:9
 msgid "Country"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:102
-msgid "Enter country"
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:108
+msgid "Select a country"
 msgstr ""
 
-#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:114
-#: frontend/src/pages/invoice-settings/internal/prefix/prefix.tsx:65
-#: frontend/src/pages/invoice-settings/shared/notes-defaults-form.tsx:105
-msgid "Save Changes"
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:113
+#: frontend/src/pages/tax-settings/tax-settings.tsx:10
+msgid "State"
+msgstr ""
+
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:117
+msgid "Zip/Postal Code"
+msgstr ""
+
+#: frontend/src/pages/general-settings/internal/business-settings/ui/business-settings-form.tsx:118
+msgid "Enter zip code"
 msgstr ""
 
 #: frontend/src/pages/imap-settings/imap-settings.tsx:32
@@ -4644,33 +4686,33 @@ msgstr ""
 msgid "Terms"
 msgstr ""
 
-#: frontend/src/pages/invoice-create/ui/business-information.tsx:79
+#: frontend/src/pages/invoice-create/ui/business-information.tsx:88
 msgid "Add Business Settings"
 msgstr ""
 
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:136
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:141
 msgid ""
 "Changing the deal will replace the invoice line items, taxes, and "
 "discounts. Any edits to these will be lost."
 msgstr ""
 
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:146
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:151
 msgid "Replace invoice line items?"
 msgstr ""
 
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:158
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:163
 msgid "Select a deal"
 msgstr ""
 
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:174
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:179
 msgid "Unable to load the selected deal. Please try again."
 msgstr ""
 
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:183
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:188
 msgid "Contact Information"
 msgstr ""
 
-#: frontend/src/pages/invoice-create/ui/deal-select.tsx:222
+#: frontend/src/pages/invoice-create/ui/deal-select.tsx:227
 msgid "Create New Deal"
 msgstr ""
 
@@ -4702,7 +4744,7 @@ msgid "Invoice prefix cannot contain spaces"
 msgstr ""
 
 #: frontend/src/pages/invoice-create/ui/invoice-information.tsx:46
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:162
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:156
 msgid "Invoice Date"
 msgstr ""
 
@@ -4756,6 +4798,11 @@ msgstr ""
 msgid ""
 "New invoices start with these notes. You can still change them on each "
 "invoice."
+msgstr ""
+
+#: frontend/src/pages/invoice-settings/internal/e-invoicing/e-invoicing.tsx:6
+#: frontend/src/pages/invoice-settings/invoice-settings.tsx:50
+msgid "E-Invoicing"
 msgstr ""
 
 #: frontend/src/pages/invoice-settings/internal/prefix/prefix.tsx:40
@@ -4834,24 +4881,24 @@ msgstr ""
 msgid "Are you sure you want to delete the term?"
 msgstr ""
 
-#: frontend/src/pages/invoice-settings/invoice-settings.tsx:17
+#: frontend/src/pages/invoice-settings/invoice-settings.tsx:18
 #: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:90
 msgid "Invoice Settings"
 msgstr ""
 
-#: frontend/src/pages/invoice-settings/invoice-settings.tsx:25
+#: frontend/src/pages/invoice-settings/invoice-settings.tsx:26
 msgid "Prefix Settings"
 msgstr ""
 
-#: frontend/src/pages/invoice-settings/invoice-settings.tsx:31
+#: frontend/src/pages/invoice-settings/invoice-settings.tsx:32
 msgid "Configure Payment Terms"
 msgstr ""
 
-#: frontend/src/pages/invoice-settings/invoice-settings.tsx:37
+#: frontend/src/pages/invoice-settings/invoice-settings.tsx:38
 msgid "Default Notes"
 msgstr ""
 
-#: frontend/src/pages/invoice-settings/invoice-settings.tsx:43
+#: frontend/src/pages/invoice-settings/invoice-settings.tsx:44
 msgid "Payments"
 msgstr ""
 
@@ -4919,7 +4966,7 @@ msgstr ""
 msgid "Messenger"
 msgstr ""
 
-#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:52
+#: frontend/src/pages/Invoice/ui/invoice-actions.tsx:60
 #: frontend/src/pages/Invoice/ui/mark-as-paid-modal.tsx:72
 msgid "Mark as Paid"
 msgstr ""
@@ -4937,15 +4984,20 @@ msgstr ""
 msgid "Terms:"
 msgstr ""
 
-#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:69
+#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:40
+#: frontend/src/pages/Invoice/ui/mark-as-paid-modal.tsx:116
+msgid "Reference"
+msgstr ""
+
+#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:73
 msgid "Qty"
 msgstr ""
 
-#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:75
+#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:81
 msgid "Discount (%)"
 msgstr ""
 
-#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:84
+#: frontend/src/pages/Invoice/ui/invoice-line-items-preview.tsx:91
 msgid "Tax Rate (%)"
 msgstr ""
 
@@ -4982,7 +5034,7 @@ msgstr ""
 msgid "Due"
 msgstr ""
 
-#: frontend/src/pages/Invoice/ui/invoice-sender-receiver-preview.tsx:74
+#: frontend/src/pages/Invoice/ui/invoice-sender-receiver-preview.tsx:78
 msgid "Bill To"
 msgstr ""
 
@@ -5022,10 +5074,6 @@ msgstr ""
 
 #: frontend/src/pages/Invoice/ui/mark-as-paid-modal.tsx:106
 msgid "Please select the payment date!"
-msgstr ""
-
-#: frontend/src/pages/Invoice/ui/mark-as-paid-modal.tsx:116
-msgid "Reference"
 msgstr ""
 
 #: frontend/src/pages/Invoice/ui/mark-as-paid-modal.tsx:117
@@ -5078,11 +5126,11 @@ msgstr ""
 msgid "Filter With Statuses"
 msgstr ""
 
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:82
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:76
 msgid "Invoice Number"
 msgstr ""
 
-#: frontend/src/pages/invoices/ui/invoices-table.tsx:197
+#: frontend/src/pages/invoices/ui/invoices-table.tsx:191
 msgid "Paid At"
 msgstr ""
 

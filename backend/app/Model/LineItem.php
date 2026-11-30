@@ -31,6 +31,19 @@ class LineItem extends Model
 
     public const TAX_NO_TAX = 'no_tax';
 
+    /**
+     * Gross discounts taken off the net amount, before tax. The older 'amount' and
+     * 'rate' types are taken off after tax and are kept so stored totals never change.
+     */
+    public const GROSS_DISCOUNT_NET_AMOUNT = 'net_amount';
+
+    public const GROSS_DISCOUNT_NET_RATE = 'net_rate';
+
+    public const GROSS_DISCOUNT_NETS = [self::GROSS_DISCOUNT_NET_AMOUNT, self::GROSS_DISCOUNT_NET_RATE];
+
+    /** Percentage gross discount types; the others are flat amounts. */
+    public const GROSS_DISCOUNT_RATES = ['rate', self::GROSS_DISCOUNT_NET_RATE];
+
     public const DEFAULT_QUANTITY = 1;
 
     public const DEFAULT_DISCOUNT = 0;

@@ -1,6 +1,8 @@
 import { __ } from '@common/helpers/i18nWrap'
+import useCountries from '@common/hooks/use-countries'
+import StateSelect from '@features/entity-form/ui/state-select'
 import customizedRequiredMark from '@utilities/customized-required-mark/customized-required-mark'
-import { Button, type FormInstance, Input, Typography } from 'antd'
+import { Button, type FormInstance, Input, Select, Typography } from 'antd'
 import { Form } from 'antd'
 
 import { type BusinessSettings } from '../shared/types'
@@ -17,8 +19,15 @@ export default function BusinessSettingsForm({
   handleFormSubmit,
   isLoading
 }: BusinessSettingsFormProps) {
+  const { countryOptions, isCountriesLoading } = useCountries()
+
   return (
-    <Form form={form} layout="vertical" requiredMark={customizedRequiredMark}>
+    <Form
+      form={form}
+      layout="vertical"
+      onValuesChange={changed => 'country' in changed && form.setFieldValue('state', undefined)}
+      requiredMark={customizedRequiredMark}
+    >
       <Typography.Title className="mb-0" level={4}>
         {__('Business Logo')}
       </Typography.Title>
@@ -90,16 +99,23 @@ export default function BusinessSettingsForm({
           <Input placeholder={__('Enter city')} size="middle" />
         </Form.Item>
 
+        <Form.Item className="mb-0" label={__('Country')} name="country">
+          <Select
+            allowClear
+            loading={isCountriesLoading}
+            optionFilterProp="label"
+            options={countryOptions}
+            placeholder={__('Select a country')}
+            showSearch
+          />
+        </Form.Item>
+
         <Form.Item className="mb-0" label={__('State')} name="state">
-          <Input placeholder={__('Enter state')} size="middle" />
+          <StateSelect countryField="country" name="state" />
         </Form.Item>
 
         <Form.Item className="mb-0" label={__('Zip/Postal Code')} name="postal_code">
           <Input placeholder={__('Enter zip code')} size="middle" />
-        </Form.Item>
-
-        <Form.Item className="mb-0" label={__('Country')} name="country">
-          <Input placeholder={__('Enter country')} size="middle" />
         </Form.Item>
       </div>
 

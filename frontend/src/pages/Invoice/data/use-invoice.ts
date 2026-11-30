@@ -17,6 +17,7 @@ export interface InvoiceResponse {
   deal: DealInformation
   invoice: InvoiceType
   line_items: LineItem[]
+  tax_notes?: string[]
 }
 
 export default function useInvoice(invoiceId: number) {
@@ -43,6 +44,7 @@ export default function useInvoice(invoiceId: number) {
     isInvoiceLoading: isLoading,
     isInvoicePending: isPending,
     lineItems: data?.line_items ?? [],
-    refetchInvoice: refetch
+    refetchInvoice: refetch,
+    taxNotes: data?.tax_notes ?? []
   }
 }

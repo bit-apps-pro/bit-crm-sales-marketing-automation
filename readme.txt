@@ -4,7 +4,7 @@ Tags: crm, sales pipeline, invoice, lead management, WooCommerce sync
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -237,6 +237,18 @@ No CRM records or personal customer data are collected. For more details about d
 
 == Changelog ==
 
+= 1.4.2 (November 29, 2026) =
+* Features:
+   * E-invoicing (Pro): Invoice PDFs can now carry a ZUGFeRD / Factur-X e-invoice to the European EN 16931 standard, and invoices to a customer with a Leitweg-ID are also emailed an XRechnung 3.0 file, switched on under Invoice Settings > E-Invoicing with your IBAN, contact person and VAT exemption note.
+   * E-invoice files (Pro): The invoice page lists what an e-invoice still needs before sending, lets you download its XML and PDF, and keeps a copy of the e-invoice XML sent with each email.
+   * VAT exemptions (Pro): A 0% tax rate can now state why no VAT is charged, such as reverse charge, export or exempt by law, and that reason is included in e-invoices.
+   * Leitweg-ID: Contacts and companies now have a built-in Leitweg-ID field.
+* Improvements:
+   * Gross discount: A new gross discount on deals, quotes and invoices is now taken off before tax, with a Net Subtotal row, while existing discounts keep the totals they already had until you switch them over.
+   * Invoice PDF: Invoice line tables now show each line's amount without tax added, add a Reference column for product codes, and leave out the discount and tax rate columns when they have nothing to show.
+   * Business settings: Your business country and state are now picked from a list and appear by their full names on invoices and the public invoice page.
+   * Related records: Records listed on a deal, contact or company page now open in the same browser tab.
+
 = 1.4.1 (November 11, 2026) =
 * Features:
    * Calendar sync (Pro): Each team member can connect their own Google, Outlook, Zoho or Apple iCloud calendar under Settings > Calendar, so meetings and calls assigned to them appear there with a reminder 30 minutes before, and changes made in the calendar come back to the CRM.
@@ -389,5 +401,5 @@ No CRM records or personal customer data are collected. For more details about d
 
 == Upgrade Notice ==
 
-= 1.4.1 =
-Adds two-way Google, Outlook, Zoho and iCloud calendar sync with contact invites in Pro and a duration for meetings and calls, and fixes Gmail sync for non-English accounts and due times saved from a different timezone.
+= 1.4.2 =
+Adds ZUGFeRD / Factur-X and XRechnung e-invoicing with VAT exemption reasons in Pro and a built-in Leitweg-ID field, and takes new gross discounts off before tax.

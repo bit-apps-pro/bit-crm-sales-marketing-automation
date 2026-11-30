@@ -41,6 +41,7 @@ export interface ContactType {
   id: number
   last_name: string
   lead_source?: string
+  leitweg_id?: string
   mobile?: string
   next_id: null | number
   owner_id?: number

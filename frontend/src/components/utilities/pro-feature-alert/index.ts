@@ -2,6 +2,7 @@ export { default as ProActivityLogsAlert } from './internal/mocks/pro-activity-l
 export { default as ProAiSettingsAlert } from './internal/mocks/pro-ai-settings-alert'
 export { default as ProCalendarIntegrationAlert } from './internal/mocks/pro-calendar-integration-alert'
 export { default as ProCrmUsersAlert } from './internal/mocks/pro-crm-users-alert'
+export { default as ProEInvoicingAlert } from './internal/mocks/pro-e-invoicing-alert'
 export { default as ProEntitiesAlert } from './internal/mocks/pro-entities-alert'
 export { default as ProEntitySettingsAlert } from './internal/mocks/pro-entity-settings-alert'
 export { default as ProExportListAlert } from './internal/mocks/pro-export-list-alert'

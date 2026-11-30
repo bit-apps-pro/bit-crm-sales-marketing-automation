@@ -203,6 +203,14 @@ class ContactSystemDefinedFields
                 'name'               => '',
                 'is_always_required' => false
             ],
+            'leitweg_id' => [
+                'type'               => 'text',
+                'field_key'          => 'leitweg_id',
+                'label'              => 'Leitweg-ID',
+                'required'           => false,
+                'name'               => '',
+                'is_always_required' => false
+            ],
             self::BILLING_ADDRESS_GROUP_KEY => [
                 'type'      => 'address',
                 'field_key' => self::BILLING_ADDRESS_GROUP_KEY,

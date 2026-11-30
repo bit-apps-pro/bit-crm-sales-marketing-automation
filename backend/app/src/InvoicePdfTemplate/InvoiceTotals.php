@@ -22,6 +22,9 @@ final class InvoiceTotals
     /** @var array<int|string, float> */
     public array $lineTotals;
 
+    /** The discount is listed before tax and $discount is its net part. */
+    public bool $isDiscountBeforeTax;
+
     public function __construct(
         float $subtotal,
         float $totalTax,
@@ -30,7 +33,8 @@ final class InvoiceTotals
         bool $isExclusive,
         bool $isInclusive,
         array $taxBreakdown = [],
-        array $lineTotals = []
+        array $lineTotals = [],
+        bool $isDiscountBeforeTax = false
     ) {
         $this->subtotal = $subtotal;
         $this->totalTax = $totalTax;
@@ -40,6 +44,7 @@ final class InvoiceTotals
         $this->isInclusive = $isInclusive;
         $this->taxBreakdown = $taxBreakdown;
         $this->lineTotals = $lineTotals;
+        $this->isDiscountBeforeTax = $isDiscountBeforeTax;
     }
 
     public function taxLabel(): string

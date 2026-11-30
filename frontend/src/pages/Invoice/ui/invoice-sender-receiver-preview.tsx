@@ -21,7 +21,7 @@ export default function InvoiceSenderReceiverPreview({
   deal
 }: InvoiceSenderReceiverPreviewProps) {
   const { getCountryLabel } = useCountries()
-  const { getStateLabel } = useStates(contact?.billing_country)
+  const { getStateLabel } = useStates([contact?.billing_country, businessSettings?.country])
 
   return (
     <div className="grid grid-cols-2 gap-20 rounded-lg p-1">
@@ -54,14 +54,18 @@ export default function InvoiceSenderReceiverPreview({
         )}
         {(businessSettings?.city || businessSettings?.state || businessSettings?.postal_code) && (
           <Typography.Text className="block text-sm" type="secondary">
-            {[businessSettings?.city, businessSettings?.state, businessSettings?.postal_code]
+            {[
+              businessSettings?.city,
+              getStateLabel(businessSettings?.country, businessSettings?.state),
+              businessSettings?.postal_code
+            ]
               .filter(Boolean)
               .join(', ')}
           </Typography.Text>
         )}
         {businessSettings?.country && (
           <Typography.Text className="block text-sm" type="secondary">
-            {businessSettings.country}
+            {getCountryLabel(businessSettings.country)}
           </Typography.Text>
         )}
         {businessSettings?.tax_id && (

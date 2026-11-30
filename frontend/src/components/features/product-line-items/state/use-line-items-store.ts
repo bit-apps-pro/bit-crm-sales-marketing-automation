@@ -25,7 +25,7 @@ const useLineItemsStore = create<LineItemsStore>(set => ({
       set({
         amount: undefined,
         grossDiscount: 0,
-        grossDiscountType: 'amount',
+        grossDiscountType: 'net_amount',
         lineItems: [],
         taxOption: 'exclusive'
       }),
@@ -42,7 +42,7 @@ const useLineItemsStore = create<LineItemsStore>(set => ({
   },
   amount: undefined,
   grossDiscount: 0,
-  grossDiscountType: 'amount',
+  grossDiscountType: 'net_amount',
   lineItems: [],
   taxOption: 'exclusive'
 }))

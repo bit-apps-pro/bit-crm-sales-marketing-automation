@@ -798,15 +798,23 @@ return [
 
     'Total' => __('Total', 'bit-crm-sales-marketing-automation'),
 
-    '%' => __('%', 'bit-crm-sales-marketing-automation'),
+    'Percentage' => __('Percentage', 'bit-crm-sales-marketing-automation'),
 
-    'Subtotal:' => __('Subtotal:', 'bit-crm-sales-marketing-automation'),
+    'Amount' => __('Amount', 'bit-crm-sales-marketing-automation'),
+
+    '%' => __('%', 'bit-crm-sales-marketing-automation'),
 
     'Included' => __('Included', 'bit-crm-sales-marketing-automation'),
 
-    'Added' => __('Added', 'bit-crm-sales-marketing-automation'),
-
     'Gross Discount:' => __('Gross Discount:', 'bit-crm-sales-marketing-automation'),
+
+    'Taken off after tax, as on older invoices.' => __('Taken off after tax, as on older invoices.', 'bit-crm-sales-marketing-automation'),
+
+    'Take it off before tax' => __('Take it off before tax', 'bit-crm-sales-marketing-automation'),
+
+    'Subtotal:' => __('Subtotal:', 'bit-crm-sales-marketing-automation'),
+
+    'Net Subtotal:' => __('Net Subtotal:', 'bit-crm-sales-marketing-automation'),
 
     'Grand Total:' => __('Grand Total:', 'bit-crm-sales-marketing-automation'),
 
@@ -999,6 +1007,24 @@ return [
 
     'Add User' => __('Add User', 'bit-crm-sales-marketing-automation'),
 
+    'Send invoices as e-invoices' => __('Send invoices as e-invoices', 'bit-crm-sales-marketing-automation'),
+
+    'The same PDF, with data your customer\'s accounting software reads by itself.' => __('The same PDF, with data your customer\'s accounting software reads by itself.', 'bit-crm-sales-marketing-automation'),
+
+    'Contact person' => __('Contact person', 'bit-crm-sales-marketing-automation'),
+
+    'e.g. Erika Mustermann' => __('e.g. Erika Mustermann', 'bit-crm-sales-marketing-automation'),
+
+    'IBAN' => __('IBAN', 'bit-crm-sales-marketing-automation'),
+
+    'e.g. DE02 1203 0000 0000 2020 51' => __('e.g. DE02 1203 0000 0000 2020 51', 'bit-crm-sales-marketing-automation'),
+
+    'Reason for invoices without VAT (optional)' => __('Reason for invoices without VAT (optional)', 'bit-crm-sales-marketing-automation'),
+
+    'e.g. Kleinunternehmer gemäß § 19 UStG' => __('e.g. Kleinunternehmer gemäß § 19 UStG', 'bit-crm-sales-marketing-automation'),
+
+    'Save Changes' => __('Save Changes', 'bit-crm-sales-marketing-automation'),
+
     'Import' => __('Import', 'bit-crm-sales-marketing-automation'),
 
     'Export' => __('Export', 'bit-crm-sales-marketing-automation'),
@@ -1060,8 +1086,6 @@ return [
     'Last Name' => __('Last Name', 'bit-crm-sales-marketing-automation'),
 
     'Phone' => __('Phone', 'bit-crm-sales-marketing-automation'),
-
-    'Amount' => __('Amount', 'bit-crm-sales-marketing-automation'),
 
     'Stage' => __('Stage', 'bit-crm-sales-marketing-automation'),
 
@@ -1815,19 +1839,15 @@ return [
 
     'Enter city' => __('Enter city', 'bit-crm-sales-marketing-automation'),
 
-    'State' => __('State', 'bit-crm-sales-marketing-automation'),
+    'Country' => __('Country', 'bit-crm-sales-marketing-automation'),
 
-    'Enter state' => __('Enter state', 'bit-crm-sales-marketing-automation'),
+    'Select a country' => __('Select a country', 'bit-crm-sales-marketing-automation'),
+
+    'State' => __('State', 'bit-crm-sales-marketing-automation'),
 
     'Zip/Postal Code' => __('Zip/Postal Code', 'bit-crm-sales-marketing-automation'),
 
     'Enter zip code' => __('Enter zip code', 'bit-crm-sales-marketing-automation'),
-
-    'Country' => __('Country', 'bit-crm-sales-marketing-automation'),
-
-    'Enter country' => __('Enter country', 'bit-crm-sales-marketing-automation'),
-
-    'Save Changes' => __('Save Changes', 'bit-crm-sales-marketing-automation'),
 
     'IMAP Configurations' => __('IMAP Configurations', 'bit-crm-sales-marketing-automation'),
 
@@ -1957,6 +1977,8 @@ return [
 
     'New invoices start with these notes. You can still change them on each invoice.' => __('New invoices start with these notes. You can still change them on each invoice.', 'bit-crm-sales-marketing-automation'),
 
+    'E-Invoicing' => __('E-Invoicing', 'bit-crm-sales-marketing-automation'),
+
     'Please provide an invoice prefix' => __('Please provide an invoice prefix', 'bit-crm-sales-marketing-automation'),
 
     'Enter the prefix that will appear before each invoice number.' => __('Enter the prefix that will appear before each invoice number.', 'bit-crm-sales-marketing-automation'),
@@ -2045,6 +2067,8 @@ return [
 
     'Terms:' => __('Terms:', 'bit-crm-sales-marketing-automation'),
 
+    'Reference' => __('Reference', 'bit-crm-sales-marketing-automation'),
+
     'Qty' => __('Qty', 'bit-crm-sales-marketing-automation'),
 
     'Discount (%)' => __('Discount (%)', 'bit-crm-sales-marketing-automation'),
@@ -2086,8 +2110,6 @@ return [
     'Payment Date' => __('Payment Date', 'bit-crm-sales-marketing-automation'),
 
     'Please select the payment date!' => __('Please select the payment date!', 'bit-crm-sales-marketing-automation'),
-
-    'Reference' => __('Reference', 'bit-crm-sales-marketing-automation'),
 
     'e.g. cheque number or transaction ID' => __('e.g. cheque number or transaction ID', 'bit-crm-sales-marketing-automation'),
 

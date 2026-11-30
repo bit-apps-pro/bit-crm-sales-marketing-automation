@@ -100,8 +100,9 @@ final class InvoiceShareController
                 'deal'              => $this->publicDealData($details['deal']),
                 'contact'           => $this->publicContactData($details['contact']),
                 'line_items'        => $details['line_items'],
+                'tax_notes'         => $details['tax_notes'],
                 'currency_data'     => $details['currency_data'],
-                'business_settings' => !empty($settings) ? ($settings->setting_value ?? []) : [],
+                'business_settings' => !empty($settings) ? (new CountryService())->formatBusinessAddressLabels((array) ($settings->setting_value ?? [])) : [],
             ],
             $paymentData
         ));

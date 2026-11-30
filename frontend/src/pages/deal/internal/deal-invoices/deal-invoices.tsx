@@ -50,7 +50,7 @@ export default function DealInvoices({ entityId }: DealInvoiceProps) {
           <Typography.Title className="mb-0" level={5}>
             {__('Invoices')}
           </Typography.Title>
-          <Link target="_blank" to={`../invoices/create?dealId=${entityId}`}>
+          <Link to={`../invoices/create?dealId=${entityId}`}>
             <Button className="rounded-full text-sm capitalize" icon={<LuPlus />} type="primary">
               {__('New')}
             </Button>
@@ -62,7 +62,7 @@ export default function DealInvoices({ entityId }: DealInvoiceProps) {
         </If>
       </div>
       <div>
-        <InvoicesTable invoices={invoices} isDealView={true} isLoading={isInvoiceLoading} />
+        <InvoicesTable invoices={invoices} isLoading={isInvoiceLoading} />
         <div className="flex justify-center py-3">
           <Pagination current={page} pageSize={perPage} total={totalInvoice} />
         </div>

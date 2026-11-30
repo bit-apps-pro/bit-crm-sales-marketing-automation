@@ -4,7 +4,11 @@ import { __ } from '@common/helpers/i18nWrap'
 import useCountries from '@common/hooks/use-countries'
 import useStates from '@common/hooks/use-states'
 import LookupFieldSelect from '@features/lookup-field-select'
-import { copyLineItems, formatLineItems } from '@features/product-line-items/shared/helpers'
+import {
+  copyLineItems,
+  formatLineItems,
+  getGrossDiscountType
+} from '@features/product-line-items/shared/helpers'
 import {
   useGrossDiscountSelect,
   useGrossDiscountTypeSelect,
@@ -70,16 +74,17 @@ export default function DealSelect({ mode }: { mode: string }) {
     if (String(deal.id) !== String(dealId)) return
 
     const invoiceItems = copyLineItems(lineItems)
+    const grossDiscountType = getGrossDiscountType(deal.gross_discount_type, deal.gross_discount_amount)
     importedSnapshot.current = JSON.stringify([
       formatLineItems(invoiceItems),
       deal.tax_option || 'exclusive',
       Number(deal.gross_discount_amount) || 0,
-      deal.gross_discount_type || 'amount'
+      grossDiscountType
     ])
     appliedDealId.current = dealId
     setTaxOption(deal.tax_option || 'exclusive')
     setGrossDiscount(Number(deal.gross_discount_amount) || 0)
-    setGrossDiscountType(deal.gross_discount_type || 'amount')
+    setGrossDiscountType(grossDiscountType)
     setLineItems(invoiceItems)
     setInvoiceData({
       contactInformation: contact,

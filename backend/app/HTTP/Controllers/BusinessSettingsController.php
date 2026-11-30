@@ -7,12 +7,13 @@ use BitApps\Crm\HTTP\Requests\BusinessSettings\ShowRequest;
 use BitApps\Crm\HTTP\Requests\BusinessSettings\StoreRequest;
 use BitApps\Crm\HTTP\Requests\BusinessSettings\UpdateRequest;
 use BitApps\Crm\Services\BusinessSettingService;
+use BitApps\Crm\Services\CountryService;
 
 final class BusinessSettingsController
 {
     public function store(StoreRequest $request)
     {
-        $validated = $request->validated();
+        $validated = (new CountryService())->formatBusinessAddressCodes($request->validated());
 
         if (BusinessSettingService::exists()) {
             return Response::error(__('Business Settings already exists!', 'bit-crm-sales-marketing-automation'));
@@ -27,7 +28,7 @@ final class BusinessSettingsController
 
     public function update(UpdateRequest $request)
     {
-        $validated = $request->validated();
+        $validated = (new CountryService())->formatBusinessAddressCodes($request->validated());
 
         $setting = BusinessSettingService::update($validated);
 
@@ -46,6 +47,6 @@ final class BusinessSettingsController
             return Response::error(__('Business settings not found!', 'bit-crm-sales-marketing-automation'));
         }
 
-        return Response::success($settingValue);
+        return Response::success((new CountryService())->formatBusinessAddressCodes((array) $settingValue));
     }
 }

@@ -111,6 +111,46 @@ export function selectProduct(
   )
 }
 
+export const isRateDiscount = (type?: DiscountType | null): boolean =>
+  type === 'rate' || type === 'net_rate'
+
+export const isNetDiscount = (type?: DiscountType | null): boolean =>
+  type === 'net_amount' || type === 'net_rate'
+
+/**
+ * A stored after-tax discount ('amount' / 'rate') keeps its type so the total it gave never
+ * moves; without one, a discount is taken off before tax.
+ */
+export function getGrossDiscountType(
+  type?: DiscountType | null,
+  amount?: number | string
+): DiscountType {
+  if (Number(amount) > 0 && (!type || type === 'amount' || type === 'rate')) return type || 'amount'
+
+  return isRateDiscount(type) ? 'net_rate' : 'net_amount'
+}
+
+/**
+ * Which optional columns a customer-facing line table shows, as in the PDF: references and
+ * discounts when a line has one, the tax rate unless every line shares it and the summary names it.
+ */
+export function getLineItemColumns(lineItems: LineItem[], taxOption: TaxOption) {
+  // The same tax rows calculateTotals builds: an "Other tax" alone falls back to the single tax row.
+  const taxLabels = lineItems.some(item => Boolean(item.taxes?.length))
+    ? new Set(lineItems.flatMap(item => [...getLineTaxShares(item).keys()]))
+    : new Set<string>()
+  const otherTax = __('Other tax')
+  const hasBreakdown = [...taxLabels].some(label => label !== otherTax)
+  const isRateInSummary = hasBreakdown ? !taxLabels.has(otherTax) : taxOption === TAX.EXCLUSIVE
+  const taxRates = new Set(lineItems.map(item => Number(item.tax_rate) || 0))
+
+  return {
+    hasDiscount: lineItems.some(item => Number(item.discount_percentage) > 0),
+    hasReference: lineItems.some(item => Boolean(item.product_code)),
+    hasTaxRate: taxOption !== TAX.NO_TAX && (taxRates.size > 1 || !isRateInSummary)
+  }
+}
+
 export function calculateLineItemTotal(item: LineItem, taxOption: TaxOption, decimals?: number): number {
   if (decimals !== undefined && taxOption !== TAX.NO_TAX) {
     return getRoundedLineAmounts(item, taxOption, decimals).total
@@ -215,7 +255,8 @@ function getRoundedLineAmounts(item: LineItem, taxOption: TaxOption, decimals: n
   const taxableAmount = isInclusive ? lineAmount / (1 + item.tax_rate / 100) : lineAmount
   const taxes = [...getLineTaxShares(item)].map(([label, share]) => ({
     amount: roundAmount((taxableAmount * share) / 100, decimals),
-    label
+    label,
+    unroundedAmount: (taxableAmount * share) / 100
   }))
   const tax = taxes.reduce((sum, lineTax) => sum + lineTax.amount, 0)
 
@@ -235,6 +276,7 @@ export function calculateTotals(
 ) {
   const decimals = getRoundingDecimals(lineItems, taxOption, decimalPlaces)
   const taxAmounts = new Map<string, number>()
+  const unroundedTaxAmounts = new Map<string, number>()
   let subtotal = 0
   let totalTax = 0
 
@@ -248,23 +290,50 @@ export function calculateTotals(
       subtotal += line.net
       line.taxes.forEach(lineTax => {
         taxAmounts.set(lineTax.label, (taxAmounts.get(lineTax.label) || 0) + lineTax.amount)
+        unroundedTaxAmounts.set(
+          lineTax.label,
+          (unroundedTaxAmounts.get(lineTax.label) || 0) + lineTax.unroundedAmount
+        )
         totalTax += lineTax.amount
       })
     })
   }
 
+  // Mirrors InvoiceService::computeTotals(): with tax added, a net discount comes off before tax.
   const grandTotalBeforeDiscount = subtotal + totalTax
+  const isNetBase = taxOption === TAX.EXCLUSIVE && isNetDiscount(grossDiscountType)
+  const discountBase = isNetBase ? subtotal : grandTotalBeforeDiscount
 
   const cappedDiscount = Math.min(
-    grossDiscountType === 'amount' ? grossDiscount : (grandTotalBeforeDiscount * grossDiscount) / 100,
-    grandTotalBeforeDiscount
+    isRateDiscount(grossDiscountType) ? (discountBase * grossDiscount) / 100 : grossDiscount,
+    discountBase
   )
   const discountAmount = decimals === undefined ? cappedDiscount : roundAmount(cappedDiscount, decimals)
+  const isDiscountBeforeTax = isNetBase && discountAmount > 0
+  // Prices that include tax keep their total; only the tax inside it shrinks with the discount.
+  const isIncludedTaxDiscounted =
+    taxOption === TAX.INCLUSIVE && discountAmount > 0 && isNetDiscount(grossDiscountType)
+  const grandTotal = Math.max(0, subtotal + totalTax - discountAmount)
+
+  if (isDiscountBeforeTax || isIncludedTaxDiscounted) {
+    const taxFactor = Math.max(0, 1 - discountAmount / discountBase)
+    const round = (amount: number) => (decimals === undefined ? amount : roundAmount(amount, decimals))
+
+    // Each tax is rounded once on its discounted base, as InvoiceService::computeTotals() does.
+    unroundedTaxAmounts.forEach((amount, label) => taxAmounts.set(label, round(amount * taxFactor)))
+    totalTax =
+      taxAmounts.size > 0
+        ? [...taxAmounts.values()].reduce((sum, amount) => sum + amount, 0)
+        : totalTax * taxFactor
+  }
 
   return {
     discountAmount,
-    grandTotal: Math.max(0, grandTotalBeforeDiscount - discountAmount),
+    discountBase,
+    grandTotal: isDiscountBeforeTax ? Math.max(0, subtotal + totalTax - discountAmount) : grandTotal,
     grandTotalBeforeDiscount,
+    isDiscountBeforeTax,
+    isIncludedTaxDiscounted,
     subtotal,
     taxBreakdown: formatTaxBreakdown(taxAmounts),
     totalTax
