@@ -86,7 +86,7 @@ export default function RelatedEntitiesTable({
           render: (text: string, record: ModuleType): React.ReactNode => {
             if (field.field_key === 'name') {
               return (
-                <Link target="_blank" to={`../${relatedEntity}s/details/${record.id}`}>
+                <Link to={`../${relatedEntity}s/details/${record.id}`}>
                   <Typography.Text className="hover:text-blue-500">{text}</Typography.Text>{' '}
                 </Link>
               )
@@ -96,7 +96,7 @@ export default function RelatedEntitiesTable({
                 return <Typography.Text>{record.contact_name}</Typography.Text>
               }
               return (
-                <Link target="_blank" to={`../contacts/details/${record.contact_id}`}>
+                <Link to={`../contacts/details/${record.contact_id}`}>
                   <Typography.Text className="hover:text-blue-500">
                     {record.contact_name}
                   </Typography.Text>
@@ -105,7 +105,7 @@ export default function RelatedEntitiesTable({
             }
             if (field.field_key === 'full_name') {
               return (
-                <Link target="_blank" to={`../${relatedEntity}s/details/${record.id}`}>
+                <Link to={`../${relatedEntity}s/details/${record.id}`}>
                   <Typography.Text className="hover:text-blue-500">
                     {renderFullName(record?.title, record?.first_name, record?.last_name)}
                   </Typography.Text>
@@ -117,7 +117,7 @@ export default function RelatedEntitiesTable({
                 return <Typography.Text>{record.company_name}</Typography.Text>
               }
               return (
-                <Link target="_blank" to={`../companies/details/${record.company_id}`}>
+                <Link to={`../companies/details/${record.company_id}`}>
                   <Typography.Text className="hover:text-blue-500">
                     {record.company_name}
                   </Typography.Text>
@@ -126,7 +126,7 @@ export default function RelatedEntitiesTable({
             }
             if (field.field_key === 'parent_id' && record?.parent_name) {
               return (
-                <Link target="_blank" to={`../${relatedEntity}s/details/${record.parent_id}`}>
+                <Link to={`../${relatedEntity}s/details/${record.parent_id}`}>
                   <Typography.Text className="hover:text-blue-500">{record.parent_name}</Typography.Text>
                 </Link>
               )
@@ -179,7 +179,7 @@ export default function RelatedEntitiesTable({
       render: (_: unknown, record: ModuleType) => (
         <Space align="center">
           <If conditions={checkCapability(getCapability('VIEW', relatedEntity))}>
-            <Link target="_blank" to={`../${relatedEntity}s/details/${record?.id}`}>
+            <Link to={`../${relatedEntity}s/details/${record?.id}`}>
               <Button icon={<LuEye size={14} />} type="link" />
             </Link>
           </If>

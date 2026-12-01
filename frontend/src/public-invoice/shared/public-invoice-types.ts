@@ -32,6 +32,7 @@ export interface PublicInvoiceResponse {
   partial_payment_allowed: boolean
   payment_summary: InvoicePaymentSummary | null
   payments: PublicPaymentItem[]
+  tax_notes?: string[]
   term_name?: string
   woo_payment?: PublicWooPayment
 }

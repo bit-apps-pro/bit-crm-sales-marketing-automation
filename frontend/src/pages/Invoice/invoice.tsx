@@ -26,7 +26,8 @@ import InvoicePreview from './ui/invoice-preview'
 export default function Invoice() {
   const { id } = useParams()
   const numericId = Number(id)
-  const { contact, currencyData, deal, invoice, isInvoiceLoading, lineItems } = useInvoice(numericId)
+  const { contact, currencyData, deal, invoice, isInvoiceLoading, lineItems, taxNotes } =
+    useInvoice(numericId)
   const { isBusinessSettingsLoading } = useBusinessSettings()
   const { isSendingEmail, sendEmail } = useInvoiceSend()
   const { containerRef, scale } = useInvoicePageScale()
@@ -42,7 +43,8 @@ export default function Invoice() {
     currencyData,
     deal,
     invoice,
-    lineItems
+    lineItems,
+    taxNotes
   })
 
   const sidebarPanels = [

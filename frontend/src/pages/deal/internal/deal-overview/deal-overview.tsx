@@ -13,7 +13,7 @@ import EntityForm from '@features/entity-form/ui/entity-form'
 import EntityTags from '@features/entity-overview/ui/entity-tags'
 import { type FieldItem } from '@features/field-settings/shared/field-types'
 import { TAX } from '@features/product-line-items/shared/constants'
-import { formatLineItems } from '@features/product-line-items/shared/helpers'
+import { formatLineItems, getGrossDiscountType } from '@features/product-line-items/shared/helpers'
 import { type LineItem } from '@features/product-line-items/shared/types'
 import {
   useGrossDiscountSelect,
@@ -150,7 +150,7 @@ export default function DealOverview({ columnSettings, deal, fields, tags }: Dea
     setLineItems(lineItems)
     setTaxOption(deal?.tax_option || TAX.EXCLUSIVE)
     setGrossDiscount(Number(deal?.gross_discount_amount) || 0)
-    setGrossDiscountType(deal?.gross_discount_type || 'amount')
+    setGrossDiscountType(getGrossDiscountType(deal?.gross_discount_type, deal?.gross_discount_amount))
     return () => {
       clearLineItems()
     }

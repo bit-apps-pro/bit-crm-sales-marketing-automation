@@ -1,5 +1,9 @@
 import { type InvoiceStatus } from '@common/constants/invoice-status'
-import { type LineItem, type TaxOption } from '@features/product-line-items/shared/types'
+import {
+  type DiscountType,
+  type LineItem,
+  type TaxOption
+} from '@features/product-line-items/shared/types'
 import { type ContactType } from '@pages/contact/shared/contact-types'
 import { type Deal } from '@pages/deal/shared/deal-types'
 
@@ -64,7 +68,7 @@ export interface InvoiceFormType {
   invoiceTerm: string
 }
 
-type GrossDiscountType = 'amount' | 'rate'
+type GrossDiscountType = DiscountType
 
 export type ContactInformation = Pick<
   ContactType,

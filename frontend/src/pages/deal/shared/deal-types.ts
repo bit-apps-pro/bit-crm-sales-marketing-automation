@@ -1,6 +1,6 @@
 import { type FieldItem } from '@features/field-settings/shared/field-types'
 import { type Order } from '@features/form-builder/shared/field-types'
-import { type LineItem } from '@features/product-line-items/shared/types'
+import { type DiscountType, type LineItem } from '@features/product-line-items/shared/types'
 import { type Stage } from '@pages/deal-settings/ui/stages/shared/types'
 
 export interface DealTag {
@@ -27,7 +27,7 @@ export interface Deal {
   description?: string
   email?: string
   gross_discount_amount?: number
-  gross_discount_type?: 'amount' | 'rate'
+  gross_discount_type?: DiscountType
   home_currency_amount?: number
   id: number
   lead_source?: string

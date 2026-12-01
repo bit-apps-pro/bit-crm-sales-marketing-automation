@@ -14,9 +14,16 @@ import { useNavigate, useParams } from 'react-router'
 import DownloadPdf from '../data/download-pdf'
 import MarkAsPaidModal from './mark-as-paid-modal'
 
-type CapableMenuItem = MenuItemType & { capability: string }
+export type CapableMenuItem = MenuItemType & { capability: string }
 
-export default function InvoiceActions({ status }: { status?: string }) {
+export default function InvoiceActions({
+  extraItems = [],
+  status
+}: {
+  /** Pro items, e.g. "E-invoice files"; they open their own dialogs. */
+  extraItems?: CapableMenuItem[]
+  status?: string
+}) {
   const { id } = useParams()
   const navigate = useNavigate()
   const { setTrashModalOpen } = useInvoiceBulkOperationsStoreActions()
@@ -44,6 +51,7 @@ export default function InvoiceActions({ status }: { status?: string }) {
       key: 'download',
       label: <DownloadPdf invoiceId={Number(id)}>{__('Download')}</DownloadPdf>
     },
+    ...extraItems,
     {
       capability: CAPABILITIES.INVOICE.UPDATE,
       disabled: status === INVOICE_STATUS.PAID || status === INVOICE_STATUS.DRAFT,

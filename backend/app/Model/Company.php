@@ -70,6 +70,7 @@ class Company extends Model
         'type',
         'rating',
         'tax_id',
+        'leitweg_id',
         'billing_address_line_1',
         'billing_address_line_2',
         'billing_city',

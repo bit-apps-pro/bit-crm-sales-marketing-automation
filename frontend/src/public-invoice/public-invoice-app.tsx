@@ -76,7 +76,8 @@ function PublicInvoiceContent() {
     currencyData: invoiceData.currency_data,
     deal: invoiceData.deal,
     invoice: invoiceData.invoice,
-    lineItems: invoiceData.line_items
+    lineItems: invoiceData.line_items,
+    taxNotes: invoiceData.tax_notes
   })
 
   return (

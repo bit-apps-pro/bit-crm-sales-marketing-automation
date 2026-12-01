@@ -242,6 +242,31 @@ class CountryService
     }
 
     /**
+     * The business address ("country", "state") to codes, as the entity addresses are stored;
+     * an unrecognised value is kept as typed.
+     *
+     * @param array<string, mixed> $business business settings
+     *
+     * @return array<string, mixed>
+     */
+    public function formatBusinessAddressCodes(array $business): array
+    {
+        return $this->formatBusinessAddress($business, [$this, 'formatAddressCodes']);
+    }
+
+    /**
+     * The business address ("country", "state") as names, for invoices and pages customers see.
+     *
+     * @param array<string, mixed> $business business settings
+     *
+     * @return array<string, mixed>
+     */
+    public function formatBusinessAddressLabels(array $business): array
+    {
+        return $this->formatBusinessAddress($business, [$this, 'formatAddressLabels']);
+    }
+
+    /**
      * @return string the country name, or the value as stored when it is not recognised
      */
     public function getCountryLabel(?string $value): string
@@ -299,6 +324,20 @@ class CountryService
             'billing_country' => $this->getCountryLabel($country),
             'billing_state'   => $this->getStateLabel($country, $record->billing_state ?? ''),
         ];
+    }
+
+    /**
+     * The business address keeps "country" and "state" unprefixed: formatted by the billing address rules.
+     *
+     * @param array<string, mixed> $business
+     *
+     * @return array<string, mixed>
+     */
+    private function formatBusinessAddress(array $business, callable $format): array
+    {
+        $address = $format(['billing_country' => $business['country'] ?? null, 'billing_state' => $business['state'] ?? null]);
+
+        return array_merge($business, array_filter(['country' => $address['billing_country'], 'state' => $address['billing_state']], static fn ($value) => $value !== null));
     }
 
     // The en_US locale keeps "Ö" as "O"; in German remove_accents() would give "OE".

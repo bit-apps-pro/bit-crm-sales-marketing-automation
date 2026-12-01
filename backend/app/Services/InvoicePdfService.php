@@ -3,6 +3,8 @@
 namespace BitApps\Crm\Services;
 
 use BitApps\Crm\Config;
+use BitApps\Crm\Constants\HookKeys;
+use BitApps\Crm\Deps\BitApps\WPKit\Hooks\Hooks;
 use BitApps\Crm\Deps\Mpdf\HTMLParserMode as MpdfHTMLParserMode;
 use BitApps\Crm\Deps\Mpdf\Mpdf;
 use BitApps\Crm\Model\Invoice;
@@ -15,6 +17,10 @@ use Exception;
 
 class InvoicePdfService
 {
+    public const DOCUMENT_INVOICE = 'invoice';
+
+    public const DOCUMENT_QUOTE = 'quote';
+
     private InvoiceTermService $invoiceTermService;
 
     private CurrencyService $currencyService;
@@ -57,15 +63,17 @@ class InvoicePdfService
             $isExclusive,
             $isInclusive,
             $totals['taxBreakdown'],
-            $totals['lineTotals']
+            $totals['lineTotals'],
+            $totals['isDiscountBeforeTax']
         );
     }
 
     /** Also used by pro quotes, which lay a quote onto the same template. */
-    public function createPdf(InvoiceData $data, InvoiceTotals $totals): Mpdf
+    public function createPdf(InvoiceData $data, InvoiceTotals $totals, string $documentType = self::DOCUMENT_INVOICE): Mpdf
     {
-        $pdfConfig = $this->getDefaultPdfConfig();
-        $mpdf = new Mpdf($pdfConfig);
+        $defaultConfig = $this->getDefaultPdfConfig();
+        $pdfConfig = Hooks::applyFilter(HookKeys::PDF_CONFIG, $defaultConfig, $documentType, $data);
+        $mpdf = new Mpdf(\is_array($pdfConfig) ? $pdfConfig : $defaultConfig);
 
         if (is_rtl()) {
             $mpdf->SetDirectionality('rtl');
@@ -88,6 +96,8 @@ class InvoicePdfService
         $mpdf->WriteHTML('<style>' . $styleSheet . '</style>', MpdfHTMLParserMode::HEADER_CSS);
         $mpdf->WriteHTML($html, MpdfHTMLParserMode::HTML_BODY);
 
+        Hooks::doAction(HookKeys::PDF_RENDERED, $mpdf, $documentType, $data);
+
         return $mpdf;
     }
 
@@ -105,7 +115,7 @@ class InvoicePdfService
         $settings = Setting::findOne(['setting_key' => Setting::BUSINESS_SETTINGS_KEY]);
         $businessSettings = !empty($settings) ? ($settings->setting_value ?? []) : [];
 
-        return new InvoiceData(
+        $data = new InvoiceData(
             $details['invoice'],
             $details['deal'],
             $details['contact'],
@@ -114,6 +124,9 @@ class InvoicePdfService
             $details['currency_data'],
             $businessSettings
         );
+        $data->taxNotes = $details['tax_notes'];
+
+        return $data;
     }
 
     private function getDefaultPdfConfig(): array

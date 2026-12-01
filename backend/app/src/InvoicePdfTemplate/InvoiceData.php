@@ -29,6 +29,9 @@ final class InvoiceData
      */
     public array $labels;
 
+    /** @var string[] why no VAT is charged, printed under the totals */
+    public array $taxNotes = [];
+
     public function __construct(
         Invoice $invoice,
         Deal $deal,

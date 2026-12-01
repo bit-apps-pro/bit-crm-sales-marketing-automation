@@ -1,3 +1,4 @@
+import { getGrossDiscountType } from '@features/product-line-items/shared/helpers'
 import { type TaxOption } from '@features/product-line-items/shared/types'
 import { useLineItemsStoreActions } from '@features/product-line-items/state/use-line-items-store'
 import { useInvoiceCreateStoreActions } from '@pages/invoice-create/state/use-invoice-create-store'
@@ -35,7 +36,9 @@ export default function InvoiceEdit() {
     setTaxOption(invoice.tax_option as TaxOption)
     setLineItems(lineItems)
     setGrossDiscount(invoice.gross_discount_amount ?? 0)
-    setGrossDiscountType(invoice.gross_discount_type)
+    setGrossDiscountType(
+      getGrossDiscountType(invoice.gross_discount_type, invoice.gross_discount_amount)
+    )
     setInvoiceData({
       bottomSectionNotes: invoice.bottom_section_notes,
       contactInformation: contact,

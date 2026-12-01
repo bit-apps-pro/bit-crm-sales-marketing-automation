@@ -1,6 +1,7 @@
 import { $appConfig } from '@common/globalStates'
 import { __ } from '@common/helpers/i18nWrap'
-import { calculateLineItemTotal, getRoundingDecimals } from '@features/product-line-items/shared/helpers'
+import { TAX } from '@features/product-line-items/shared/constants'
+import { calculateLineItemTotal, getLineItemColumns } from '@features/product-line-items/shared/helpers'
 import {
   type DiscountType,
   type LineItem,
@@ -31,10 +32,13 @@ export default function InvoiceLineItemsPreview({
 }: InvoiceLineItemsPreviewProps) {
   const { homeCurrencyData } = useAtomValue($appConfig)
   const currencyData = currencyDataProp ?? homeCurrencyData
-  const roundingDecimals = getRoundingDecimals(lineItems, taxOption, currencyData?.decimal_places)
+  const { hasDiscount, hasReference, hasTaxRate } = getLineItemColumns(lineItems, taxOption)
 
   const columns: TableColumnsType<LineItem> = useMemo(
     () => [
+      ...(hasReference
+        ? [{ dataIndex: 'product_code', key: 'product_code', title: __('Reference') }]
+        : []),
       {
         dataIndex: 'name',
         key: 'name',
@@ -56,11 +60,11 @@ export default function InvoiceLineItemsPreview({
         dataIndex: 'price',
         key: 'price',
         render: (_, record) => (
-          <Typography.Text>
+          <Typography.Text className="whitespace-nowrap">
             {generateCurrencyFormatPreview(currencyData, record.unit_price_in_deal_currency, false)}
           </Typography.Text>
         ),
-        title: __('Price') + ` (${currencyData.symbol})`
+        title: __('Price')
       },
       {
         align: 'right' as const,
@@ -68,39 +72,43 @@ export default function InvoiceLineItemsPreview({
         key: 'quantity',
         title: __('Qty')
       },
-      {
-        align: 'right' as const,
-        dataIndex: 'discount_percentage',
-        key: 'discount_percentage',
-        title: __('Discount (%)')
-      },
-      ...(taxOption === 'no_tax'
-        ? []
-        : [
+      ...(hasDiscount
+        ? [
+            {
+              align: 'right' as const,
+              dataIndex: 'discount_percentage',
+              key: 'discount_percentage',
+              title: __('Discount (%)')
+            }
+          ]
+        : []),
+      ...(hasTaxRate
+        ? [
             {
               align: 'right' as const,
               dataIndex: 'tax_rate',
               key: 'tax_rate',
               title: __('Tax Rate (%)')
             }
-          ]),
+          ]
+        : []),
       {
         align: 'right' as const,
         dataIndex: 'total',
         key: 'total',
         render: (_, record) => (
-          <Typography.Text>
+          <Typography.Text className="whitespace-nowrap">
             {generateCurrencyFormatPreview(
               currencyData,
-              calculateLineItemTotal(record, taxOption, roundingDecimals),
+              calculateLineItemTotal(record, TAX.NO_TAX),
               false
             )}
           </Typography.Text>
         ),
-        title: __('Total') + ` (${currencyData.symbol})`
+        title: __('Amount')
       }
     ],
-    [taxOption, currencyData, roundingDecimals]
+    [currencyData, hasDiscount, hasReference, hasTaxRate]
   )
 
   return (

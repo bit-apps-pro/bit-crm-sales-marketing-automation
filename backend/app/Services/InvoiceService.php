@@ -3,6 +3,7 @@
 namespace BitApps\Crm\Services;
 
 use BitApps\Crm\Config;
+use BitApps\Crm\Constants\HookKeys;
 use BitApps\Crm\Deps\BitApps\WPDatabase\Model;
 use BitApps\Crm\Deps\BitApps\WPDatabase\QueryBuilder;
 use BitApps\Crm\Deps\BitApps\WPKit\Hooks\Hooks;
@@ -94,6 +95,7 @@ class InvoiceService
                 'contact'       => $contact,
                 'line_items'    => $lineItems,
                 'currency_data' => self::getDealCurrencyData($deal),
+                'tax_notes'     => array_values(array_filter((array) Hooks::applyFilter(HookKeys::INVOICE_TAX_NOTES, [], $invoice, $lineItems), 'is_string')),
             ];
         } catch (Throwable $th) {
             Logger::error($th);
@@ -153,6 +155,7 @@ class InvoiceService
 
         $tempDir = null;
         $tempFile = null;
+        $attachments = [];
         $emailSent = false;
 
         try {
@@ -168,8 +171,10 @@ class InvoiceService
             $mpdf->Output($tempFile, 'F');
 
             $shareUrl = (new InvoiceShareTokenService())->getPublicInvoiceUrl($invoice);
+            $attachments = Hooks::applyFilter(HookKeys::INVOICE_EMAIL_ATTACHMENTS, [$tempFile], $invoice, $tempDir);
+            $attachments = \is_array($attachments) ? $attachments : [$tempFile];
 
-            $emailSent = self::sendInvoice($deal['email'], (int) $deal['id'], [$tempFile], $shareUrl);
+            $emailSent = self::sendInvoice($deal['email'], (int) $deal['id'], $attachments, $shareUrl);
         } catch (Throwable $th) {
             return ['success' => false, 'message' => __('Failed to send invoice!', 'bit-crm-sales-marketing-automation')];
         } finally {
@@ -184,6 +189,8 @@ class InvoiceService
         if (!$emailSent) {
             return ['success' => false, 'message' => __('Failed to send invoice email!', 'bit-crm-sales-marketing-automation')];
         }
+
+        Hooks::doAction(HookKeys::INVOICE_EMAIL_SENT, $invoice, $attachments, (string) $deal['email']);
 
         try {
             self::publishInvoice($invoice, true);
@@ -323,9 +330,9 @@ class InvoiceService
 
         // A flat ('amount') gross discount is expressed in the invoice currency, so it must
         // be converted to home currency before subtracting from the home-currency subtotal.
-        // A 'rate' discount is proportional and needs no conversion.
+        // A percentage ('rate' / 'net_rate') discount is proportional and needs no conversion.
         $homeGrossDiscountAmount = $grossDiscountAmount;
-        if ($grossDiscountType !== 'rate' && $grossDiscountAmount > 0 && $currency && $currency !== $homeCurrency) {
+        if (!\in_array($grossDiscountType, LineItem::GROSS_DISCOUNT_RATES, true) && $grossDiscountAmount > 0 && $currency && $currency !== $homeCurrency) {
             $homeGrossDiscountAmount = $currencyService->convertIntoHomeCurrency($grossDiscountAmount, $currency);
         }
 
@@ -355,11 +362,13 @@ class InvoiceService
      * 'unit_price_in_home_currency'). Returns raw floats — the single source of truth for the
      * total math, consumed by calculateGrandTotal() (storage) and InvoicePdfService (rendering).
      * With a $precision, lines that carry named taxes are rounded one by one.
+     * With tax added, a 'net_amount' or 'net_rate' discount comes off the subtotal before tax,
+     * so the tax is charged on the discounted amount. 'amount' and 'rate' come off after tax.
      *
      * @param array<int, array<string, mixed>> $lineItems
      * @param null|int                         $precision decimals of the currency the amounts are in
      *
-     * @return array{subtotal: float, totalTax: float, discount: float, grandTotal: float, taxBreakdown: array<string, float>, lineTotals: array<int|string, float>}
+     * @return array{subtotal: float, totalTax: float, discount: float, grandTotal: float, taxBreakdown: array<string, float>, lineTotals: array<int|string, float>, isDiscountBeforeTax: bool}
      */
     public static function computeTotals(
         array $lineItems,
@@ -372,6 +381,7 @@ class InvoiceService
         $subtotal = 0.0;
         $totalTax = 0.0;
         $taxBreakdown = [];
+        $unroundedTaxBreakdown = [];
         $lineTotals = [];
         $isExclusive = $taxOption === LineItem::TAX_EXCLUSIVE;
         $isInclusive = $taxOption === LineItem::TAX_INCLUSIVE;
@@ -389,6 +399,7 @@ class InvoiceService
 
                 foreach ($line['taxes'] as $label => $amount) {
                     $taxBreakdown[$label] = ($taxBreakdown[$label] ?? 0) + $amount;
+                    $unroundedTaxBreakdown[$label] = ($unroundedTaxBreakdown[$label] ?? 0) + $line['unroundedTaxes'][$label];
                     $totalTax += $amount;
                 }
 
@@ -414,10 +425,30 @@ class InvoiceService
             }
         }
 
-        $discount = self::calculateGrossDiscount($subtotal, $totalTax, $grossDiscountAmount, $grossDiscountType);
+        $isNetType = \in_array($grossDiscountType, LineItem::GROSS_DISCOUNT_NETS, true);
+        $isNetBase = $isExclusive && $isNetType;
+        $discount = self::calculateGrossDiscount($subtotal, $isNetBase ? 0.0 : $totalTax, $grossDiscountAmount, $grossDiscountType);
 
         if ($isRoundedPerTax) {
             $discount = $currencyService->roundAmount($discount, $precision);
+        }
+
+        $isDiscountBeforeTax = $isNetBase && $discount > 0;
+        // Prices that include tax keep their total; only the tax inside it shrinks with the discount.
+        $isIncludedTaxDiscounted = $isInclusive && $isNetType && $discount > 0;
+        $grandTotal = max(0.0, $subtotal + $totalTax - $discount);
+
+        // Tax is charged on what the customer pays, so it shrinks with the discount. Each tax is
+        // rounded once on its discounted base, so it matches base x rate on a calculator.
+        if ($isDiscountBeforeTax || $isIncludedTaxDiscounted) {
+            $taxFactor = max(0.0, 1 - $discount / ($isDiscountBeforeTax ? $subtotal : $subtotal + $totalTax));
+            $round = static fn (float $amount): float => $isRoundedPerTax ? $currencyService->roundAmount($amount, $precision) : $amount;
+            $taxBreakdown = array_map(static fn ($amount) => $round($amount * $taxFactor), $unroundedTaxBreakdown);
+            $totalTax = $taxBreakdown ? array_sum($taxBreakdown) : $totalTax * $taxFactor;
+        }
+
+        if ($isDiscountBeforeTax) {
+            $grandTotal = max(0.0, $subtotal + $totalTax - $discount);
         }
 
         $otherTax = self::getOtherTaxLabel();
@@ -430,12 +461,13 @@ class InvoiceService
         }
 
         return [
-            'subtotal'     => $subtotal,
-            'totalTax'     => $totalTax,
-            'discount'     => $discount,
-            'grandTotal'   => max(0.0, $subtotal + $totalTax - $discount),
-            'taxBreakdown' => $taxBreakdown,
-            'lineTotals'   => $lineTotals,
+            'subtotal'            => $subtotal,
+            'totalTax'            => $totalTax,
+            'discount'            => $discount,
+            'grandTotal'          => $grandTotal,
+            'taxBreakdown'        => $taxBreakdown,
+            'lineTotals'          => $lineTotals,
+            'isDiscountBeforeTax' => $isDiscountBeforeTax,
         ];
     }
 
@@ -466,7 +498,8 @@ class InvoiceService
 
     /**
      * Resolve the invoice-level gross discount as an absolute amount.
-     * 'rate' => percentage of (subtotal + tax); otherwise a flat amount.
+     * 'rate' / 'net_rate' => percentage of (subtotal + tax); otherwise a flat amount.
+     * A before-tax discount is given a tax of 0, so it comes off the subtotal alone.
      */
     public static function calculateGrossDiscount(
         float $subtotal,
@@ -478,7 +511,7 @@ class InvoiceService
             return 0.0;
         }
 
-        if ($grossDiscountType === 'rate') {
+        if (\in_array($grossDiscountType, LineItem::GROSS_DISCOUNT_RATES, true)) {
             return ($subtotal + $totalTax) * (min($grossDiscountAmount, 100) / 100);
         }
 
@@ -506,6 +539,11 @@ class InvoiceService
         return $shares;
     }
 
+    public static function getOtherTaxLabel(): string
+    {
+        return __('Other tax', 'bit-crm-sales-marketing-automation');
+    }
+
     /**
      * @param array<string, mixed> $item
      *
@@ -526,17 +564,20 @@ class InvoiceService
         $lineAmount = $currencyService->roundAmount($afterDiscount, $precision);
         $taxableAmount = $isInclusive ? $lineAmount / (1 + $taxRate / 100) : $lineAmount;
         $taxes = [];
+        $unroundedTaxes = [];
 
         foreach (self::getLineTaxShares($item, $taxRate) as $label => $share) {
-            $taxes[$label] = $currencyService->roundAmount($taxableAmount * $share / 100, $precision);
+            $unroundedTaxes[$label] = $taxableAmount * $share / 100;
+            $taxes[$label] = $currencyService->roundAmount($unroundedTaxes[$label], $precision);
         }
 
         $tax = array_sum($taxes);
 
         return [
-            'net'   => $isInclusive ? $lineAmount - $tax : $lineAmount,
-            'taxes' => $taxes,
-            'total' => $isInclusive ? $lineAmount : $lineAmount + $tax,
+            'net'            => $isInclusive ? $lineAmount - $tax : $lineAmount,
+            'taxes'          => $taxes,
+            'unroundedTaxes' => $unroundedTaxes,
+            'total'          => $isInclusive ? $lineAmount : $lineAmount + $tax,
         ];
     }
 
@@ -638,10 +679,5 @@ class InvoiceService
     private static function getLineItems(int $invoiceId)
     {
         return LineItem::find(['entity_id' => $invoiceId, 'module' => Invoice::MODULE_NAME]);
-    }
-
-    private static function getOtherTaxLabel(): string
-    {
-        return __('Other tax', 'bit-crm-sales-marketing-automation');
     }
 }

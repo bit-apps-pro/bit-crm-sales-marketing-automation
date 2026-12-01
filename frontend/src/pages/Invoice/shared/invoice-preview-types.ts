@@ -30,6 +30,8 @@ export interface InvoicePreviewData {
     title?: string
   }
   lineItems: LineItem[]
+  /** Why no VAT is charged ("Reverse charge"), printed under the totals. */
+  taxNotes?: string[]
   taxOption: TaxOption
   topSectionNotes: SectionType[]
 }

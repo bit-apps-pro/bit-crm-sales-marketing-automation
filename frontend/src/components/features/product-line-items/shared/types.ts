@@ -42,7 +42,8 @@ export interface ProductLineItemsTableProps {
 
 export type TaxOption = 'exclusive' | 'inclusive' | 'no_tax'
 
-export type DiscountType = 'amount' | 'rate'
+// 'net_amount' / 'net_rate' come off before tax; 'amount' / 'rate' (after tax) stay only on older records.
+export type DiscountType = 'amount' | 'net_amount' | 'net_rate' | 'rate'
 
 export interface ProductSummaryProps {
   currencyData: CurrencyItemType

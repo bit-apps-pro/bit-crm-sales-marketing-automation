@@ -1,5 +1,6 @@
 import useBusinessSettings from '@pages/general-settings/internal/business-settings/data/use-business-settings'
 import { type BusinessSettings } from '@pages/general-settings/internal/business-settings/shared/types'
+import { Typography } from 'antd'
 
 import { type InvoicePreviewData } from '../shared/invoice-preview-types'
 import InvoiceInfoPreview from './invoice-info-preview'
@@ -39,6 +40,15 @@ export default function InvoicePreview({
         lineItems={data.lineItems}
         taxOption={data.taxOption}
       />
+      {Boolean(data.taxNotes?.length) && (
+        <div className="text-end">
+          {data.taxNotes?.map(note => (
+            <Typography.Paragraph className="!mb-1" key={note} type="secondary">
+              {note}
+            </Typography.Paragraph>
+          ))}
+        </div>
+      )}
       <InvoiceSectionsPreview sectionNotes={data.bottomSectionNotes} />
     </div>
   )

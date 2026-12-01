@@ -88,7 +88,7 @@ export default function RelatedEntities({
           <Typography.Title className="mb-0 capitalize" level={5}>
             {__(relatedEntity)}
           </Typography.Title>
-          <Link target="_blank" to={`../${relatedEntity}s/create?${entity}Id=${entityId}`}>
+          <Link to={`../${relatedEntity}s/create?${entity}Id=${entityId}`}>
             <Button className="rounded-full text-sm capitalize" icon={<LuPlus />} type="primary">
               {__('New')}
             </Button>
