@@ -34,22 +34,56 @@ abstract class SafeBackgroundProcess extends WP_Background_Process
      * user 0 — a nonce minted for the dispatching user would fail the
      * worker's own nonce check and strand the saved batch.
      *
+     * The reverse case too: a request served as a guest can still carry a
+     * login cookie (a REST call without a nonce, such as a public page opened
+     * by a logged-in visitor). The nonce then mixes in that cookie's session
+     * token, so it is minted without the cookie, and get_post_args() keeps
+     * the cookie off the loopback.
+     *
      * @return array
      */
     protected function get_query_args()
     {
-        if (!is_user_logged_in() || !empty($_COOKIE[LOGGED_IN_COOKIE])) {
+        if ($this->isCookieLogin()) {
             return parent::get_query_args();
         }
 
         $userId = get_current_user_id();
+        $loginCookie = $_COOKIE[LOGGED_IN_COOKIE] ?? null;
+        unset($_COOKIE[LOGGED_IN_COOKIE]);
         wp_set_current_user(0);
 
         try {
             return parent::get_query_args();
         } finally {
             wp_set_current_user($userId);
+
+            if ($loginCookie !== null) {
+                $_COOKIE[LOGGED_IN_COOKIE] = $loginCookie;
+            }
         }
+    }
+
+    /**
+     * Only a cookie login forwards cookies. Anything else runs the loopback
+     * as a guest, matching the nonce minted in get_query_args().
+     *
+     * @return array
+     */
+    protected function get_post_args()
+    {
+        $args = parent::get_post_args();
+
+        if (!$this->isCookieLogin()) {
+            $args['cookies'] = [];
+        }
+
+        return $args;
+    }
+
+    private function isCookieLogin(): bool
+    {
+        return is_user_logged_in() && !empty($_COOKIE[LOGGED_IN_COOKIE]);
     }
 
     public function get_chain_id()

@@ -37,6 +37,7 @@ const SETTINGS_KEYWORDS: Record<string, string> = {
   'portal-settings': 'client customer portal white label',
   'quote-settings': 'estimate proposal prefix validity',
   'smtp-settings': 'email outgoing mail sender',
+  'ticket-settings': 'support helpdesk ticket statuses',
   'woo-settings': 'woocommerce store shop orders'
 }
 

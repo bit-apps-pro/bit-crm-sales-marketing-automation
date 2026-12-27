@@ -126,6 +126,7 @@ const CAPABILITIES = {
     QUOTE: 'bit_crm_setting_quote',
     SMTP: 'bit_crm_setting_smtp',
     TAX: 'bit_crm_setting_tax',
+    TICKET: 'bit_crm_setting_ticket',
     USER: 'bit_crm_setting_crm_user',
     WORKFLOW: 'bit_crm_setting_workflow'
   },
@@ -135,6 +136,14 @@ const CAPABILITIES = {
     MENU: 'bit_crm_tag_menu',
     UPDATE: 'bit_crm_tag_update',
     VIEW: 'bit_crm_tag_view'
+  },
+  TICKET: {
+    CREATE: 'bit_crm_ticket_create',
+    DELETE: 'bit_crm_ticket_delete',
+    MENU: 'bit_crm_ticket_menu',
+    UPDATE: 'bit_crm_ticket_update',
+    VIEW: 'bit_crm_ticket_view',
+    VIEW_ALL: 'bit_crm_ticket_view_all'
   },
   WORKFLOW: {
     CREATE: 'bit_crm_workflow_create',

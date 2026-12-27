@@ -8,6 +8,7 @@ export const MODULES = {
   LEAD: 'lead',
   PRODUCT: 'product',
   QUOTE: 'quote',
+  TICKET: 'ticket',
   USER: 'user'
 } as const
 

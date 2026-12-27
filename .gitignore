@@ -5,7 +5,6 @@ dist
 frontend/yarn-error.log
 frontend/coverage/*
 frontend/src/coverage/*
-frontend/storybook-static/*
 frontend/node_modules/
 frontend/locale.pot
 .php-cs-fixer.cache

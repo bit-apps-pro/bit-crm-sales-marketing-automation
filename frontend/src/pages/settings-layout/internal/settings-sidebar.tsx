@@ -27,6 +27,7 @@ import {
   LuScrollText,
   LuSettings,
   LuSparkles,
+  LuTicket,
   LuUser,
   LuUsers
 } from 'react-icons/lu'
@@ -89,6 +90,12 @@ export const navGroups = [
         icon: <LuScrollText />,
         label: __('Invoice Settings'),
         path: '../settings/invoice-settings'
+      },
+      {
+        capability: CAPABILITIES.SETTING.TICKET,
+        icon: <LuTicket />,
+        label: __('Ticket Settings'),
+        path: '../settings/ticket-settings'
       }
     ],
     title: __('Entities')
