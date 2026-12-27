@@ -18,6 +18,7 @@ import Notes from '@features/notes'
 import RelatedEntities from '@features/related-entities'
 import Tasks from '@features/tasks'
 import useContactFields from '@pages/contact-create/data/use-contact-fields'
+import RecordTickets from '@pages/tickets/internal/record-tickets'
 import Breadcrumb from '@utilities/breadcrumb/breadcrumb'
 import EntitySkeleton from '@utilities/entity-skeleton'
 import If from '@utilities/If'
@@ -188,7 +189,13 @@ const Contact = () => {
                     />
                   ),
                   key: 'deals',
-                  label: __('Deals')
+                  label: tabLabel(ICONS['deal'], __('Deals'))
+                },
+                {
+                  capability: CAPABILITIES.TICKET.VIEW,
+                  children: <RecordTickets entityId={Number(contactId)} module={MODULES.CONTACT} />,
+                  key: 'tickets',
+                  label: tabLabel(ICONS['ticket'], __('Tickets'))
                 }
               ].filter(tab => tab.capability && checkCapability(tab.capability))}
               onChange={path => setSearchParams({ tab: path })}

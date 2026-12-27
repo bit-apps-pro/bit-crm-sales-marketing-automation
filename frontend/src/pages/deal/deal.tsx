@@ -18,6 +18,7 @@ import Meetings from '@features/meetings/meetings'
 import Notes from '@features/notes'
 import Tasks from '@features/tasks'
 import useDealFields from '@pages/deal-create/data/use-deal-fields'
+import RecordTickets from '@pages/tickets/internal/record-tickets'
 import Breadcrumb from '@utilities/breadcrumb/breadcrumb'
 import EntitySkeleton from '@utilities/entity-skeleton'
 import If from '@utilities/If'
@@ -177,6 +178,18 @@ export default function Deal() {
                   children: <DealInvoices entityId={Number(dealId)} module={MODULES.DEAL} />,
                   key: 'invoices',
                   label: __('Invoices')
+                },
+                {
+                  capability: CAPABILITIES.TICKET.VIEW,
+                  children: (
+                    <RecordTickets
+                      contactId={deal?.contact_id}
+                      entityId={Number(dealId)}
+                      module={MODULES.DEAL}
+                    />
+                  ),
+                  key: 'tickets',
+                  label: tabLabel(ICONS['ticket'], __('Tickets'))
                 }
               ].filter(tab => tab.capability && checkCapability(tab.capability))}
               onChange={path => setSearchParams({ tab: path })}

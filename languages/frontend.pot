@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
-"POT-Creation-Date: Mon Nov 30 2026 18:00:23 GMT+0600 (Bangladesh Standard "
+"POT-Creation-Date: Mon Dec 14 2026 13:06:45 GMT+0600 (Bangladesh Standard "
 "Time)\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -12,6 +12,7 @@ msgstr ""
 #: frontend/src/pages/quote-settings/quote-settings.tsx:6
 #: frontend/src/pages/quote-settings/quote-settings.tsx:8
 #: frontend/src/pages/tax-settings/tax-settings.tsx:6
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:7
 msgid "Text"
 msgstr ""
 
@@ -89,23 +90,24 @@ msgstr ""
 msgid "Overdue"
 msgstr ""
 
-#: frontend/src/common/constants/modules.ts:25
+#: frontend/src/common/constants/modules.ts:26
 #: frontend/src/pages/lead-settings/internal/conversion-mapping/conversion-mapping.tsx:65
 #: frontend/src/pages/lead-settings/internal/conversion-mapping/ui/ConversionMappingSkeleton.tsx:18
 msgid "Lead"
 msgstr ""
 
-#: frontend/src/common/constants/modules.ts:26
+#: frontend/src/common/constants/modules.ts:27
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:18
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:24
 #: frontend/src/pages/deals/shared/constants.ts:27
 #: frontend/src/pages/lead-settings/internal/conversion-mapping/conversion-mapping.tsx:89
 #: frontend/src/pages/lead-settings/internal/conversion-mapping/ui/ConversionMappingSkeleton.tsx:21
 #: frontend/src/pages/lead/ui/conversion-form.tsx:12
+#: frontend/src/pages/tickets/tickets.tsx:8
 msgid "Contact"
 msgstr ""
 
-#: frontend/src/common/constants/modules.ts:27
+#: frontend/src/common/constants/modules.ts:28
 #: frontend/src/pages/contacts/shared/constants.ts:20
 #: frontend/src/pages/deals/shared/constants.ts:20
 #: frontend/src/pages/lead-settings/internal/conversion-mapping/conversion-mapping.tsx:113
@@ -114,7 +116,7 @@ msgstr ""
 msgid "Company"
 msgstr ""
 
-#: frontend/src/common/constants/modules.ts:28
+#: frontend/src/common/constants/modules.ts:29
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:19
 #: frontend/src/pages/dashboard/ui/deal-pipeline.tsx:135
 #: frontend/src/pages/lead-settings/internal/conversion-mapping/conversion-mapping.tsx:137
@@ -123,11 +125,11 @@ msgstr ""
 msgid "Deal"
 msgstr ""
 
-#: frontend/src/common/constants/modules.ts:29
+#: frontend/src/common/constants/modules.ts:30
 msgid "Product"
 msgstr ""
 
-#: frontend/src/common/constants/modules.ts:30
+#: frontend/src/common/constants/modules.ts:31
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-portal-settings-alert.tsx:20
 #: frontend/src/pages/dashboard/ui/invoice-stats.tsx:18
 msgid "Invoice"
@@ -262,11 +264,8 @@ msgstr ""
 #: frontend/src/components/features/activity-feed/ui/activity-note.tsx:98
 #: frontend/src/components/features/attachments/internal/attachment-list-actions.tsx:37
 #: frontend/src/components/features/notes/internal/note-list-action-more.tsx:56
-#: frontend/src/components/utilities/ContextMenu/ContextMenu.stories.tsx:52
-#: frontend/src/components/utilities/ContextMenu/ContextMenu.stories.tsx:63
 #: frontend/src/components/utilities/ContextMenu/ContextMenuStory.tsx:46
 #: frontend/src/components/utilities/ContextMenu/ContextMenuStory.tsx:57
-#: frontend/src/components/utilities/DropDown/DropDown.stories.tsx:20
 #: frontend/src/pages/companies/internal/company-bulk-operations/ui/company-bulk-operations-dropdown.tsx:47
 #: frontend/src/pages/companies/internal/company-bulk-operations/ui/delete-company-popup.tsx:19
 #: frontend/src/pages/companies/internal/company-bulk-operations/ui/delete-modal.tsx:31
@@ -355,6 +354,7 @@ msgstr ""
 #: frontend/src/pages/product-settings/product-settings.tsx:14
 #: frontend/src/pages/products/products.tsx:10
 #: frontend/src/pages/quotes/quotes.tsx:8
+#: frontend/src/pages/tickets/tickets.tsx:9
 #: frontend/src/pages/workflows/workflows.tsx:11
 msgid "Status"
 msgstr ""
@@ -377,6 +377,7 @@ msgstr ""
 #: frontend/src/components/features/activity-feed/ui/activity-list-filter.tsx:23
 #: frontend/src/components/features/activity-feed/ui/activity.tsx:128
 #: frontend/src/components/features/tasks/ui/task-form.tsx:110
+#: frontend/src/pages/tickets/tickets.tsx:10
 msgid "Priority"
 msgstr ""
 
@@ -397,7 +398,6 @@ msgstr ""
 #: frontend/src/components/features/activity-feed/ui/activity-note.tsx:119
 #: frontend/src/components/features/attachments/internal/attachment-list-actions.tsx:28
 #: frontend/src/components/features/entity-emails/ui/email-compose-drawer.tsx:123
-#: frontend/src/components/utilities/ContextMenu/ContextMenu.stories.tsx:61
 #: frontend/src/components/utilities/ContextMenu/ContextMenuStory.tsx:55
 #: frontend/src/pages/currencies/ui/home-currency-setup-modal.tsx:58
 #: frontend/src/pages/deal-settings/ui/stages/internal/stages-table.tsx:110
@@ -487,11 +487,11 @@ msgid "Choose an activity from the list to view its notes."
 msgstr ""
 
 #: frontend/src/components/features/activity-feed/ui/activity-notes.tsx:57
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:183
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:184
 #: frontend/src/components/features/notes/notes.tsx:91
-#: frontend/src/pages/company/company.tsx:152
-#: frontend/src/pages/contact/contact.tsx:170
-#: frontend/src/pages/deal/deal.tsx:161
+#: frontend/src/pages/company/company.tsx:153
+#: frontend/src/pages/contact/contact.tsx:171
+#: frontend/src/pages/deal/deal.tsx:162
 #: frontend/src/pages/invoice-create/state/use-invoice-create-store.ts:34
 #: frontend/src/pages/lead/lead.tsx:164
 #: frontend/src/pages/lead/ui/conversion-form.tsx:63
@@ -536,9 +536,9 @@ msgstr ""
 
 #: frontend/src/components/features/activity-feed/ui/activity.tsx:180
 #: frontend/src/components/features/attachments/attachments.tsx:46
-#: frontend/src/pages/company/company.tsx:144
-#: frontend/src/pages/contact/contact.tsx:162
-#: frontend/src/pages/deal/deal.tsx:155
+#: frontend/src/pages/company/company.tsx:145
+#: frontend/src/pages/contact/contact.tsx:163
+#: frontend/src/pages/deal/deal.tsx:156
 #: frontend/src/pages/lead/lead.tsx:158
 #: frontend/src/pages/lead/ui/conversion-form.tsx:62
 msgid "Attachments"
@@ -719,7 +719,7 @@ msgstr ""
 #: frontend/src/components/features/ai-chat/internal/chat-shell.tsx:153
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-ai-settings-alert.tsx:15
 #: frontend/src/pages/ai-settings/ai-settings.tsx:5
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:160
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:167
 msgid "AI Assistant"
 msgstr ""
 
@@ -856,7 +856,7 @@ msgid "Uploaded By"
 msgstr ""
 
 #: frontend/src/components/features/attachments/ui/attachment-table.tsx:108
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:231
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:232
 #: frontend/src/components/features/links/ui/link-table.tsx:96
 #: frontend/src/components/features/related-entities/ui/related-entities-table.tsx:196
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-crm-users-alert.tsx:10
@@ -883,12 +883,12 @@ msgid "Actions"
 msgstr ""
 
 #: frontend/src/components/features/calls/calls.tsx:74
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:182
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:183
 #: frontend/src/pages/calls/calls-page.tsx:54
-#: frontend/src/pages/company/company.tsx:138
-#: frontend/src/pages/contact/contact.tsx:156
-#: frontend/src/pages/deal/deal.tsx:149
-#: frontend/src/pages/Layout/ui/header/nav-items.ts:49
+#: frontend/src/pages/company/company.tsx:139
+#: frontend/src/pages/contact/contact.tsx:157
+#: frontend/src/pages/deal/deal.tsx:150
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:50
 #: frontend/src/pages/lead/lead.tsx:152
 msgid "Calls"
 msgstr ""
@@ -1223,6 +1223,7 @@ msgstr ""
 #: frontend/src/components/features/entity-emails/ui/email-compose-drawer.tsx:172
 #: frontend/src/components/features/entity-emails/ui/email-view.tsx:78
 #: frontend/src/components/features/entity-emails/ui/emails-table.tsx:80
+#: frontend/src/pages/tickets/tickets.tsx:7
 msgid "Subject"
 msgstr ""
 
@@ -1446,139 +1447,139 @@ msgstr ""
 msgid "section"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:46
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:47
 msgid "Lead Fields"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:52
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:53
 msgid "Lead Conversion Mapping"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:57
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:58
 msgid "Contact Fields"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:62
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:63
 msgid "Company Fields"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:67
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:68
 msgid "Deal Fields"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:73
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:74
 msgid "Deal Stages"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:78
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:79
 msgid "Archived Deal Stages"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:83
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:84
 msgid "Product Fields"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:88
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:89
 #: frontend/src/pages/invoice-settings/internal/prefix/prefix.tsx:32
 msgid "Invoice Prefix"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:93
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:94
 msgid "Payment Terms"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:99
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:100
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-invoice-payments-alert.tsx:19
 #: frontend/src/pages/invoice-settings/internal/payments/payments.tsx:9
 msgid "Invoice Payments"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:105
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:106
 msgid "Quote Prefix & Validity"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:111
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:112
 #: frontend/src/pages/data-management/data-management.tsx:22
 #: frontend/src/pages/data-management/internal/recycle-bin/recycle-bin.tsx:106
 msgid "Recycle Bin"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:116
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:117
 #: frontend/src/pages/data-management/data-management.tsx:29
 msgid "Imports"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:121
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:122
 #: frontend/src/pages/data-management/data-management.tsx:36
 msgid "Exports"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:126
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:127
 #: frontend/src/pages/data-management/data-management.tsx:43
 msgid "History Logs"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:131
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:132
 #: frontend/src/pages/data-management/data-management.tsx:50
 #: frontend/src/pages/data-management/internal/workflow-logs/workflow-logs.tsx:5
 msgid "Workflow Logs"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:136
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:137
 #: frontend/src/pages/data-management/data-management.tsx:57
 msgid "Uninstall"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:141
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:142
 msgid "Portal Permissions"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:146
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:147
 msgid "Portal Clients"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:152
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:153
 msgid "Portal White Label"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:155
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:156
 msgid "CRM Roles"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:159
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:160
 msgid "Workflow Settings"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:165
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:166
 #: frontend/src/pages/lead-create/lead-create.tsx:24
 #: frontend/src/pages/lead-create/lead-create.tsx:110
 msgid "Create Lead"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:166
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:167
 #: frontend/src/pages/contact-create/contact-create.tsx:25
 #: frontend/src/pages/contact-create/contact-create.tsx:122
 msgid "Create Contact"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:167
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:168
 #: frontend/src/pages/company-create/company-create.tsx:23
 #: frontend/src/pages/company-create/company-create.tsx:109
 msgid "Create Company"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:168
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:169
 #: frontend/src/pages/deal-create/deal-create.tsx:44
 #: frontend/src/pages/deal-create/deal-create.tsx:197
 msgid "Create Deal"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:169
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:170
 #: frontend/src/pages/invoice-create/shared/invoice-form-layout.tsx:87
 msgid "Create Invoice"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:175
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:176
 #: frontend/src/pages/dashboard/ui/stat-cards.tsx:22
 #: frontend/src/pages/Layout/ui/header/nav-items.ts:32
 #: frontend/src/pages/lead-create/lead-create.tsx:20
@@ -1587,39 +1588,39 @@ msgstr ""
 msgid "Leads"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:176
-#: frontend/src/pages/company/company.tsx:173
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:177
+#: frontend/src/pages/company/company.tsx:174
 #: frontend/src/pages/contact-create/contact-create.tsx:21
-#: frontend/src/pages/contact/contact.tsx:65
+#: frontend/src/pages/contact/contact.tsx:66
 #: frontend/src/pages/contacts/contacts.tsx:101
 #: frontend/src/pages/dashboard/ui/stat-cards.tsx:29
 #: frontend/src/pages/Layout/ui/header/nav-items.ts:33
 msgid "Contacts"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:177
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:178
 #: frontend/src/pages/companies/companies.tsx:98
 #: frontend/src/pages/company-create/company-create.tsx:19
-#: frontend/src/pages/company/company.tsx:63
+#: frontend/src/pages/company/company.tsx:64
 #: frontend/src/pages/dashboard/ui/stat-cards.tsx:36
 #: frontend/src/pages/Layout/ui/header/nav-items.ts:37
 msgid "Companies"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:178
-#: frontend/src/pages/company/company.tsx:186
-#: frontend/src/pages/contact/contact.tsx:191
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:179
+#: frontend/src/pages/company/company.tsx:187
+#: frontend/src/pages/contact/contact.tsx:192
 #: frontend/src/pages/dashboard/ui/stat-cards.tsx:43
 #: frontend/src/pages/deal-create/deal-create.tsx:40
-#: frontend/src/pages/deal/deal.tsx:66
+#: frontend/src/pages/deal/deal.tsx:67
 #: frontend/src/pages/deals/deals.tsx:111
 #: frontend/src/pages/Layout/ui/header/nav-items.ts:40
 msgid "Deals"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:179
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:180
 #: frontend/src/pages/dashboard/ui/stat-cards.tsx:50
-#: frontend/src/pages/deal/deal.tsx:179
+#: frontend/src/pages/deal/deal.tsx:180
 #: frontend/src/pages/deal/internal/deal-invoices/deal-invoices.tsx:51
 #: frontend/src/pages/invoice-create/shared/invoice-form-layout.tsx:83
 #: frontend/src/pages/Invoice/invoice.tsx:69
@@ -1628,33 +1629,33 @@ msgstr ""
 msgid "Invoices"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:180
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:181
 #: frontend/src/components/features/tasks/tasks.tsx:75
-#: frontend/src/pages/company/company.tsx:122
-#: frontend/src/pages/contact/contact.tsx:140
-#: frontend/src/pages/deal/deal.tsx:137
-#: frontend/src/pages/Layout/ui/header/nav-items.ts:47
+#: frontend/src/pages/company/company.tsx:123
+#: frontend/src/pages/contact/contact.tsx:141
+#: frontend/src/pages/deal/deal.tsx:138
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:48
 #: frontend/src/pages/lead/lead.tsx:140
 #: frontend/src/pages/tasks/tasks-page.tsx:55
 msgid "Tasks"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:181
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:182
 #: frontend/src/components/features/meetings/meetings.tsx:74
-#: frontend/src/pages/company/company.tsx:130
-#: frontend/src/pages/contact/contact.tsx:148
-#: frontend/src/pages/deal/deal.tsx:143
-#: frontend/src/pages/Layout/ui/header/nav-items.ts:48
+#: frontend/src/pages/company/company.tsx:131
+#: frontend/src/pages/contact/contact.tsx:149
+#: frontend/src/pages/deal/deal.tsx:144
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:49
 #: frontend/src/pages/lead/lead.tsx:146
 #: frontend/src/pages/meetings/meetings-page.tsx:56
 msgid "Meetings"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:190
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:191
 msgid "Pages"
 msgstr ""
 
-#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:191
+#: frontend/src/components/features/global-search/internal/navigation-entries.tsx:192
 #: frontend/src/pages/Layout/ui/header/header-mobile-menu.tsx:94
 #: frontend/src/pages/Layout/ui/header/header.tsx:57
 #: frontend/src/pages/Layout/ui/header/more-option-button.tsx:15
@@ -1773,9 +1774,9 @@ msgid "Link updated successfully"
 msgstr ""
 
 #: frontend/src/components/features/links/links.tsx:93
-#: frontend/src/pages/company/company.tsx:160
-#: frontend/src/pages/contact/contact.tsx:178
-#: frontend/src/pages/deal/deal.tsx:167
+#: frontend/src/pages/company/company.tsx:161
+#: frontend/src/pages/contact/contact.tsx:179
+#: frontend/src/pages/deal/deal.tsx:168
 #: frontend/src/pages/lead/lead.tsx:170
 #: frontend/src/pages/lead/ui/conversion-form.tsx:64
 msgid "Links"
@@ -2078,13 +2079,13 @@ msgstr ""
 
 #: frontend/src/components/features/product-line-items/shared/options.tsx:63
 #: frontend/src/components/features/product-line-items/shared/options.tsx:65
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:131
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:138
 msgid "FluentCart"
 msgstr ""
 
 #: frontend/src/components/features/product-line-items/shared/options.tsx:72
 #: frontend/src/components/features/product-line-items/shared/options.tsx:73
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:137
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:144
 msgid "SureCart"
 msgstr ""
 
@@ -2302,22 +2303,12 @@ msgstr ""
 msgid "Clear all Filters"
 msgstr ""
 
-#: frontend/src/components/utilities/ContextMenu/ContextMenu.stories.tsx:18
-msgid "Component/ContextMenu"
-msgstr ""
-
-#: frontend/src/components/utilities/ContextMenu/ContextMenu.stories.tsx:59
 #: frontend/src/components/utilities/ContextMenu/ContextMenuStory.tsx:53
 msgid "Are you sure delete this item?"
 msgstr ""
 
-#: frontend/src/components/utilities/ContextMenu/ContextMenu.stories.tsx:77
 #: frontend/src/components/utilities/ContextMenu/ContextMenuStory.tsx:71
 msgid "Right Mouse Click Here"
-msgstr ""
-
-#: frontend/src/components/utilities/DropDown/DropDown.stories.tsx:11
-msgid "Component/DropDown"
 msgstr ""
 
 #: frontend/src/components/utilities/input-min-max/input-min-max.tsx:10
@@ -2358,26 +2349,6 @@ msgstr ""
 
 #: frontend/src/components/utilities/input-select-option/input-select-option.tsx:58
 msgid "New option"
-msgstr ""
-
-#: frontend/src/components/utilities/Input/Input.stories.tsx:12
-msgid "Outline Input"
-msgstr ""
-
-#: frontend/src/components/utilities/Input/Input.stories.tsx:13
-msgid "large"
-msgstr ""
-
-#: frontend/src/components/utilities/Input/Input.stories.tsx:18
-msgid "middle"
-msgstr ""
-
-#: frontend/src/components/utilities/Input/Input.stories.tsx:21
-msgid "small"
-msgstr ""
-
-#: frontend/src/components/utilities/Input/Input.stories.tsx:40
-msgid "Component/Input"
 msgstr ""
 
 #: frontend/src/components/utilities/Input/Input.test.tsx:11
@@ -2587,7 +2558,7 @@ msgstr ""
 
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-crm-users-alert.tsx:17
 #: frontend/src/pages/crm-users/crm-users.tsx:5
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:201
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:208
 msgid "CRM Users"
 msgstr ""
 
@@ -2728,7 +2699,7 @@ msgstr ""
 
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-history-alert.tsx:17
 #: frontend/src/pages/history/history.tsx:5
-#: frontend/src/pages/Layout/ui/header/nav-items.ts:57
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:58
 msgid "History"
 msgstr ""
 
@@ -2764,7 +2735,7 @@ msgstr ""
 
 #: frontend/src/components/utilities/pro-feature-alert/internal/mocks/pro-mcp-settings-alert.tsx:18
 #: frontend/src/pages/mcp-settings/mcp-settings.tsx:5
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:166
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:173
 msgid "MCP Server"
 msgstr ""
 
@@ -2907,7 +2878,7 @@ msgid "Sorry, you are not authorized to access this page!"
 msgstr ""
 
 #: frontend/src/pages/api-settings/api-settings.tsx:29
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:207
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:214
 msgid "REST API"
 msgstr ""
 
@@ -3145,7 +3116,7 @@ msgid "Check again"
 msgstr ""
 
 #: frontend/src/pages/bit-form-settings/ui/bit-form-update-notice.tsx:29
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:143
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:150
 msgid "Bit Form"
 msgstr ""
 
@@ -3299,7 +3270,7 @@ msgstr ""
 #: frontend/src/pages/deal-create/deal-create.tsx:272
 #: frontend/src/pages/deal/internal/deal-overview/deal-overview.tsx:235
 #: frontend/src/pages/deals/internal/deal-bulk-operations/ui/tags-modal.tsx:61
-#: frontend/src/pages/Layout/ui/header/nav-items.ts:50
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:51
 #: frontend/src/pages/lead-create/lead-create.tsx:148
 #: frontend/src/pages/lead/internal/lead-overview/lead-overview.tsx:128
 #: frontend/src/pages/leads/internal/lead-bulk-operations/ui/tags-modal.tsx:81
@@ -3428,19 +3399,28 @@ msgid "Create & Add Another"
 msgstr ""
 
 #: frontend/src/pages/company-settings/company-settings.tsx:15
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:66
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:67
 msgid "Company Settings"
 msgstr ""
 
-#: frontend/src/pages/company/company.tsx:65
+#: frontend/src/pages/company/company.tsx:66
 msgid "Company Details"
 msgstr ""
 
-#: frontend/src/pages/company/company.tsx:114
-#: frontend/src/pages/contact/contact.tsx:119
-#: frontend/src/pages/deal/deal.tsx:118
+#: frontend/src/pages/company/company.tsx:115
+#: frontend/src/pages/contact/contact.tsx:120
+#: frontend/src/pages/deal/deal.tsx:119
 #: frontend/src/pages/lead/lead.tsx:121
 msgid "Overview"
+msgstr ""
+
+#: frontend/src/pages/company/company.tsx:193
+#: frontend/src/pages/contact/contact.tsx:198
+#: frontend/src/pages/deal/deal.tsx:192
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:46
+#: frontend/src/pages/tickets/internal/record-tickets/record-tickets.tsx:13
+#: frontend/src/pages/tickets/tickets.tsx:15
+msgid "Tickets"
 msgstr ""
 
 #: frontend/src/pages/company/internal/company-overview/company-overview.tsx:134
@@ -3460,12 +3440,12 @@ msgid "Are you sure you want to delete the company? This will be moved to Trash.
 msgstr ""
 
 #: frontend/src/pages/contact-settings/contact-settings.tsx:15
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:60
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:61
 msgid "Contact Settings"
 msgstr ""
 
-#: frontend/src/pages/contact/contact.tsx:132
-#: frontend/src/pages/deal/deal.tsx:131
+#: frontend/src/pages/contact/contact.tsx:133
+#: frontend/src/pages/deal/deal.tsx:132
 #: frontend/src/pages/lead/lead.tsx:134
 msgid "Emails"
 msgstr ""
@@ -3996,7 +3976,7 @@ msgstr ""
 
 #: frontend/src/pages/deal-create/deal-create.tsx:281
 #: frontend/src/pages/deal/internal/deal-overview/deal-overview.tsx:244
-#: frontend/src/pages/Layout/ui/header/nav-items.ts:46
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:47
 #: frontend/src/pages/products/products.tsx:14
 msgid "Products"
 msgstr ""
@@ -4018,7 +3998,7 @@ msgid "item"
 msgstr ""
 
 #: frontend/src/pages/deal-settings/deal-settings.tsx:18
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:72
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:73
 msgid "Deal Settings"
 msgstr ""
 
@@ -4140,6 +4120,7 @@ msgid "Please select the deal category!"
 msgstr ""
 
 #: frontend/src/pages/deal-settings/ui/stages/internal/stage-create-modal.tsx:106
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:9
 msgid "Color"
 msgstr ""
 
@@ -4188,7 +4169,7 @@ msgstr ""
 msgid "New Stage"
 msgstr ""
 
-#: frontend/src/pages/deal/deal.tsx:173
+#: frontend/src/pages/deal/deal.tsx:174
 #: frontend/src/pages/deal/internal/deal-quotes/deal-quotes.tsx:6
 #: frontend/src/pages/Layout/ui/header/nav-items.ts:45
 #: frontend/src/pages/quotes/quotes.tsx:15
@@ -4339,6 +4320,7 @@ msgid ""
 msgstr ""
 
 #: frontend/src/pages/deals/ui/view-switch.tsx:32
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:8
 msgid "List"
 msgstr ""
 
@@ -4347,7 +4329,7 @@ msgid "Kanban"
 msgstr ""
 
 #: frontend/src/pages/general-settings/general-settings.tsx:9
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:43
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:44
 msgid "General Settings"
 msgstr ""
 
@@ -4882,7 +4864,7 @@ msgid "Are you sure you want to delete the term?"
 msgstr ""
 
 #: frontend/src/pages/invoice-settings/invoice-settings.tsx:18
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:90
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:91
 msgid "Invoice Settings"
 msgstr ""
 
@@ -5160,7 +5142,7 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
-#: frontend/src/pages/Layout/ui/header/nav-items.ts:54
+#: frontend/src/pages/Layout/ui/header/nav-items.ts:55
 msgid "Workflows"
 msgstr ""
 
@@ -5225,7 +5207,7 @@ msgid "Conversion mapping saved successfully"
 msgstr ""
 
 #: frontend/src/pages/lead-settings/lead-settings.tsx:17
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:54
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:55
 msgid "Lead Settings"
 msgstr ""
 
@@ -5562,7 +5544,7 @@ msgid "Administrator permission required"
 msgstr ""
 
 #: frontend/src/pages/portal-settings/portal-settings.tsx:5
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:195
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:202
 msgid "Portal Settings"
 msgstr ""
 
@@ -5587,6 +5569,7 @@ msgstr ""
 #: frontend/src/pages/tax-settings/tax-settings.tsx:8
 #: frontend/src/pages/tax-settings/tax-settings.tsx:9
 #: frontend/src/pages/tax-settings/tax-settings.tsx:10
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:6
 msgid "Dropdown"
 msgstr ""
 
@@ -5608,7 +5591,7 @@ msgid "Cost Price"
 msgstr ""
 
 #: frontend/src/pages/product-settings/product-settings.tsx:17
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:78
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:79
 msgid "Product Settings"
 msgstr ""
 
@@ -5625,7 +5608,7 @@ msgid "Default notes and terms"
 msgstr ""
 
 #: frontend/src/pages/quote-settings/quote-settings.tsx:11
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:84
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:85
 msgid "Quote Settings"
 msgstr ""
 
@@ -5641,61 +5624,66 @@ msgstr ""
 msgid "Valid Until"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:47
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:48
 msgid "General"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:94
-msgid "Entities"
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:97
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:12
+msgid "Ticket Settings"
 msgstr ""
 
 #: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:101
+msgid "Entities"
+msgstr ""
+
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:108
 msgid "IMAP Settings"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:107
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:114
 #: frontend/src/pages/smtp-settings/smtp-settings.tsx:10
 msgid "SMTP Settings"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:111
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:118
 msgid "Communication"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:119
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:126
 msgid "Calendar"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:125
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:132
 msgid "Woo Commerce"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:149
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:156
 msgid "Others"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:153
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:160
 msgid "Integrations"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:170
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:177
 msgid "AI"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:177
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:184
 msgid "Currency Settings"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:183
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:190
 #: frontend/src/pages/tax-settings/tax-settings.tsx:13
 msgid "Tax Settings"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:189
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:196
 msgid "Data management"
 msgstr ""
 
-#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:211
+#: frontend/src/pages/settings-layout/internal/settings-sidebar.tsx:218
 msgid "System"
 msgstr ""
 
@@ -5812,6 +5800,34 @@ msgstr ""
 
 #: frontend/src/pages/tax-settings/tax-settings.tsx:8
 msgid "Tax Class"
+msgstr ""
+
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:6
+msgid "Default assignee"
+msgstr ""
+
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:7
+msgid "Auto-reply"
+msgstr ""
+
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:8
+msgid "Ticket statuses"
+msgstr ""
+
+#: frontend/src/pages/ticket-settings/ticket-settings.tsx:9
+msgid "Status colors"
+msgstr ""
+
+#: frontend/src/pages/tickets/tickets.tsx:6
+msgid "Ticket"
+msgstr ""
+
+#: frontend/src/pages/tickets/tickets.tsx:11
+msgid "Assignee"
+msgstr ""
+
+#: frontend/src/pages/tickets/tickets.tsx:12
+msgid "Last Update"
 msgstr ""
 
 #: frontend/src/pages/woo-settings/data/use-update-woo-product-integration.ts:54

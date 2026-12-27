@@ -2,9 +2,9 @@
 Contributors: bitpressadmin
 Tags: crm, sales pipeline, invoice, lead management, WooCommerce sync
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.4.2
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -237,6 +237,22 @@ No CRM records or personal customer data are collected. For more details about d
 
 == Changelog ==
 
+= 1.5.0 (December 13, 2026) =
+* Features:
+   * Support tickets (Pro): A new Tickets module lets your team open tickets for contacts, reply or add private notes, attach files, set the status, priority and assignee, and see the contact's deal and unpaid invoices beside the conversation, with a Tickets tab on contact, company and deal pages.
+   * Ticket follow-up (Pro): Customers get a short email whenever their ticket changes and can read and reply through a secure link that needs no login, or open and follow their tickets in the client portal once its new Tickets permission is switched on, while your team is emailed about new tickets, customer replies and assignments.
+   * Ticket settings (Pro): Settings > Ticket Settings lets you pick a default assignee, send an automatic reply to new tickets and add, color, reorder and archive ticket statuses, and a new Support Agent role works on its own and unassigned tickets.
+* Improvements:
+   * Contacts: Contact pickers now also find contacts by their email address.
+
+= 1.4.5 (December 9, 2026) =
+* Fixed:
+   * Admin pages: Bit CRM pages now load on WordPress 7.2 instead of showing a blank screen.
+
+= 1.4.3 (December 2, 2026) =
+* Improvements:
+   * Maintenance: Unused development tools and leftover files were cleaned up behind the scenes, with no change to how Bit CRM works.
+
 = 1.4.2 (November 29, 2026) =
 * Features:
    * E-invoicing (Pro): Invoice PDFs can now carry a ZUGFeRD / Factur-X e-invoice to the European EN 16931 standard, and invoices to a customer with a Leitweg-ID are also emailed an XRechnung 3.0 file, switched on under Invoice Settings > E-Invoicing with your IBAN, contact person and VAT exemption note.
@@ -401,5 +417,5 @@ No CRM records or personal customer data are collected. For more details about d
 
 == Upgrade Notice ==
 
-= 1.4.2 =
-Adds ZUGFeRD / Factur-X and XRechnung e-invoicing with VAT exemption reasons in Pro and a built-in Leitweg-ID field, and takes new gross discounts off before tax.
+= 1.5.0 =
+Adds support tickets in Pro, with customer replies by email link or the client portal, custom ticket statuses and a Support Agent role, and lets contact pickers search by email.

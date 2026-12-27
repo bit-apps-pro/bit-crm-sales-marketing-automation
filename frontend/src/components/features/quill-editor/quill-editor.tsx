@@ -183,5 +183,10 @@ export default function QuillEditor({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // Quill reads the placeholder only once, so follow later changes (e.g. reply vs. private note).
+  useEffect(() => {
+    if (quillRef.current) quillRef.current.root.dataset.placeholder = placeholder ?? ''
+  }, [placeholder])
+
   return <div ref={containerRef} />
 }

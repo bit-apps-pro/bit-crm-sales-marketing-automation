@@ -12,9 +12,11 @@ class Body
         // phpcs:disable Generic.PHP.ForbiddenFunctions.Found
         // phpcs:disable WordPress.Security.EscapeOutput.HeredocOutputNotEscaped
 
+        // WP 7.2's HTML-API wp_kses() returns '' for any input containing <noscript>, so it is echoed outside.
+        echo '<noscript>' . esc_html__('You need to enable JavaScript to run this app.', 'bit-crm-sales-marketing-automation') . '</noscript>';
+
         $allowedTags = [
-            'noscript' => [],
-            'div'      => [
+            'div' => [
                 'id'    => [],
                 'style' => []
             ],
@@ -29,8 +31,7 @@ class Body
         ];
 
         echo wp_kses(
-            "<noscript>You need to enable JavaScript to run this app.</noscript>
-      <div id=bit-apps-root>
+            "<div id=bit-apps-root>
         <div
           style=display:flex;flex-direction:column;justify-content:center;align-items:center;height:90vh;font-family:Tahoma, Geneva, Verdana, sans-serif;>
           <img alt=app-logo class=bit-logo width=70 src={$assetURI}/logo.svg>

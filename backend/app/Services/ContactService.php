@@ -319,7 +319,8 @@ class ContactService implements EntityDataInterface, EntityFieldsInterface
                         $query->where(
                             function ($q) use ($searchTerm) {
                                 $q->where('first_name', 'LIKE', '%' . $searchTerm . '%')
-                                    ->orWhere('last_name', 'LIKE', '%' . $searchTerm . '%');
+                                    ->orWhere('last_name', 'LIKE', '%' . $searchTerm . '%')
+                                    ->orWhere('email', 'LIKE', '%' . $searchTerm . '%');
                             }
                         );
                     }

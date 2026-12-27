@@ -23,12 +23,10 @@
     "yoast/phpunit-polyfills": "^4",
     "phpcompatibility/phpcompatibility-wp": "^2",
     "spatie/phpunit-watcher": "^1",
-    "nunomaduro/phpinsights": "^2",
     "wp-cli/wp-cli-bundle": "^2",
     "szepeviktor/phpstan-wordpress": "^2",
     "phpstan/extension-installer": "^1",
     "spaze/phpstan-disallowed-calls": "^4",
-    "rector/rector": "^2",
     "wp-coding-standards/wpcs": "^3.1"
   },
   "autoload": {
@@ -64,21 +62,31 @@
     "test:function": "./vendor/bin/phpunit --testdox --colors=always tests/",
     "test:api": "./vendor/bin/phpunit --testdox --group api --colors=always tests/",
     "test:watch": "./vendor/bin/phpunit-watcher watch",
-    "insights": "./vendor/bin/phpinsights",
     "phpcs": "phpcs -s --runtime-set ignore_errors_on_exit 1 --runtime-set ignore_warnings_on_exit 1",
     "phpcs:fix": "phpcbf",
     "phpcs:report": "phpcs --report=summary --runtime-set ignore_errors_on_exit 1 --runtime-set ignore_warnings_on_exit 1",
-    "pi": "./vendor/wp-cli/wp-cli/bin/wp bit-pi",
     "crm": "./vendor/wp-cli/wp-cli/bin/wp bit-crm-sales-marketing-automation",
     "db": "composer crm db",
     "use:prod": "composer crm use toggleDev -- --active=n",
-    "use:dev": "composer crm use toggleDev -- --active=y",
-    "rector": "./vendor/bin/rector process --dry-run",
-    "refactor": "./vendor/bin/rector process"
+    "use:dev": "composer crm use toggleDev -- --active=y"
   },
   "config": {
     "platform": {
       "php": "8.2.0"
+    },
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "PKSA-4m8w-st5d-6d84": {
+            "reason": "CarbonInterval::fromString() is not called by the plugin or its dependencies. Carbon stays at 3.8.4 because 3.10+ fatals in the scoped build. Remove when Carbon is upgraded.",
+            "on-audit": false
+          },
+          "PKSA-f7y1-63y2-26n7": {
+            "reason": "isoFormat() and translatedFormat() are not called by the plugin or its dependencies. Carbon stays at 3.8.4 because 3.10+ fatals in the scoped build. Remove when Carbon is upgraded.",
+            "on-audit": false
+          }
+        }
+      }
     },
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true,

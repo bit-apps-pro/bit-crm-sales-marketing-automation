@@ -873,13 +873,9 @@ return [
 
     'Clear all Filters' => __('Clear all Filters', 'bit-crm-sales-marketing-automation'),
 
-    'Component/ContextMenu' => __('Component/ContextMenu', 'bit-crm-sales-marketing-automation'),
-
     'Are you sure delete this item?' => __('Are you sure delete this item?', 'bit-crm-sales-marketing-automation'),
 
     'Right Mouse Click Here' => __('Right Mouse Click Here', 'bit-crm-sales-marketing-automation'),
-
-    'Component/DropDown' => __('Component/DropDown', 'bit-crm-sales-marketing-automation'),
 
     'Maximum' => __('Maximum', 'bit-crm-sales-marketing-automation'),
 
@@ -900,16 +896,6 @@ return [
     'value is required' => __('value is required', 'bit-crm-sales-marketing-automation'),
 
     'New option' => __('New option', 'bit-crm-sales-marketing-automation'),
-
-    'Outline Input' => __('Outline Input', 'bit-crm-sales-marketing-automation'),
-
-    'large' => __('large', 'bit-crm-sales-marketing-automation'),
-
-    'middle' => __('middle', 'bit-crm-sales-marketing-automation'),
-
-    'small' => __('small', 'bit-crm-sales-marketing-automation'),
-
-    'Component/Input' => __('Component/Input', 'bit-crm-sales-marketing-automation'),
 
     'Tag name' => __('Tag name', 'bit-crm-sales-marketing-automation'),
 
@@ -1350,6 +1336,8 @@ return [
     'Company Details' => __('Company Details', 'bit-crm-sales-marketing-automation'),
 
     'Overview' => __('Overview', 'bit-crm-sales-marketing-automation'),
+
+    'Tickets' => __('Tickets', 'bit-crm-sales-marketing-automation'),
 
     'Timeline' => __('Timeline', 'bit-crm-sales-marketing-automation'),
 
@@ -2367,6 +2355,8 @@ return [
 
     'General' => __('General', 'bit-crm-sales-marketing-automation'),
 
+    'Ticket Settings' => __('Ticket Settings', 'bit-crm-sales-marketing-automation'),
+
     'Entities' => __('Entities', 'bit-crm-sales-marketing-automation'),
 
     'IMAP Settings' => __('IMAP Settings', 'bit-crm-sales-marketing-automation'),
@@ -2446,6 +2436,20 @@ return [
     'Rate' => __('Rate', 'bit-crm-sales-marketing-automation'),
 
     'Tax Class' => __('Tax Class', 'bit-crm-sales-marketing-automation'),
+
+    'Default assignee' => __('Default assignee', 'bit-crm-sales-marketing-automation'),
+
+    'Auto-reply' => __('Auto-reply', 'bit-crm-sales-marketing-automation'),
+
+    'Ticket statuses' => __('Ticket statuses', 'bit-crm-sales-marketing-automation'),
+
+    'Status colors' => __('Status colors', 'bit-crm-sales-marketing-automation'),
+
+    'Ticket' => __('Ticket', 'bit-crm-sales-marketing-automation'),
+
+    'Assignee' => __('Assignee', 'bit-crm-sales-marketing-automation'),
+
+    'Last Update' => __('Last Update', 'bit-crm-sales-marketing-automation'),
 
     'Integration settings updated successfully' => __('Integration settings updated successfully', 'bit-crm-sales-marketing-automation'),
 

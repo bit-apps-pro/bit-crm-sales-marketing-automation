@@ -75,6 +75,9 @@ const Onboarding = lazy(() => import('@pages/onboarding'))
 const InvoiceSettings = lazy(() => import('@pages/invoice-settings'))
 const QuoteSettings = lazy(() => import('@pages/quote-settings'))
 const Quotes = lazy(() => import('@pages/quotes'))
+const TicketSettings = lazy(() => import('@pages/ticket-settings'))
+const Tickets = lazy(() => import('@pages/tickets'))
+const Ticket = lazy(() => import('@pages/ticket'))
 
 const { darkAlgorithm, defaultAlgorithm } = theme
 
@@ -225,6 +228,14 @@ export default function AppRoutes() {
                     </ProtectedRoute>
                   }
                   path="quote-settings"
+                />
+                <Route
+                  element={
+                    <ProtectedRoute capability={CAPABILITIES.SETTING.TICKET}>
+                      <TicketSettings />
+                    </ProtectedRoute>
+                  }
+                  path="ticket-settings"
                 />
                 <Route
                   element={
@@ -547,6 +558,23 @@ export default function AppRoutes() {
                   </ProtectedRoute>
                 }
                 path="/quotes"
+              />
+              <Route
+                element={
+                  <ProtectedRoute capability={CAPABILITIES.TICKET.MENU}>
+                    <Tickets />
+                  </ProtectedRoute>
+                }
+                path="/tickets"
+              />
+              {/* Free shows the upgrade page here, for team email links kept after pro is gone. */}
+              <Route
+                element={
+                  <ProtectedRoute capability={CAPABILITIES.TICKET.VIEW}>
+                    <Ticket />
+                  </ProtectedRoute>
+                }
+                path="/tickets/details/:id"
               />
               <Route
                 element={
