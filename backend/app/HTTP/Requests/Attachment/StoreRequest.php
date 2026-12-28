@@ -10,6 +10,11 @@ class StoreRequest extends Request
 {
     public function authorize()
     {
+        // Attachments are picked from the media library, which needs upload_files.
+        if (!empty($this->attachments) && !Capability::check('upload_files')) {
+            return false;
+        }
+
         return Capability::check('bit_crm_attachment_create');
     }
 

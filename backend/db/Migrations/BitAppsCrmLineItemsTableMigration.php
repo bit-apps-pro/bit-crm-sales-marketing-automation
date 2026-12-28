@@ -34,7 +34,7 @@ final class BitAppsCrmLineItemsTableMigration extends Migration
                 $table->string('unit_price_in_deal_currency')->nullable();
                 $table->string('total_price_in_home_currency')->nullable();
                 $table->string('total_price_in_deal_currency')->nullable();
-                $table->string('description')->nullable();
+                $table->text('description')->nullable();
                 $table->bigint('created_by')->unsigned()->nullable();
                 $table->bigint('updated_by')->unsigned()->nullable();
                 $table->timestamps();

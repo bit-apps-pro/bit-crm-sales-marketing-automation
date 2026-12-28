@@ -16,6 +16,11 @@ class SendRequest extends Request
             return false;
         }
 
+        // Attachments are picked from the media library, which needs upload_files.
+        if (!empty($this->attachments) && !Capability::check('upload_files')) {
+            return false;
+        }
+
         return Capability::check($capability);
     }
 

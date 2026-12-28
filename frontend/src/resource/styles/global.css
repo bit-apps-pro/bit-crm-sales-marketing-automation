@@ -63,6 +63,10 @@ svg {
   overflow: auto;
 }
 
+#bit-crm-public-invoice-root {
+  font-family: var(--font-family);
+}
+
 a:focus {
   box-shadow: initial;
 }

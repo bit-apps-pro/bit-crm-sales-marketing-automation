@@ -12,6 +12,7 @@ use BitApps\Crm\HTTP\Requests\Note\IndexRequest;
 use BitApps\Crm\HTTP\Requests\Note\StoreRequest;
 use BitApps\Crm\HTTP\Requests\Note\UpdateRequest;
 use BitApps\Crm\Model\Note;
+use BitApps\Crm\Services\MediaAccessService;
 use BitApps\Crm\Services\NoteService;
 
 final class NoteController
@@ -80,6 +81,10 @@ final class NoteController
 
         if (empty($note)) {
             return Response::error(__('Note not found!', 'bit-crm-sales-marketing-automation'));
+        }
+
+        if (!(new MediaAccessService())->canAttach($validated['attachments'] ?? [], $note->attachments)) {
+            return Response::error(__('You are not allowed to attach media files.', 'bit-crm-sales-marketing-automation'));
         }
 
         $isShared = $validated['is_shared'] ?? false;

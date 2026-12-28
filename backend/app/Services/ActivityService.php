@@ -103,6 +103,10 @@ class ActivityService
             return ['success' => false, 'errors' => [\sprintf(__('%s not found!', 'bit-crm-sales-marketing-automation'), ucfirst($validated['type']))]];
         }
 
+        if (!(new MediaAccessService())->canAttach($validated['attachments'] ?? [], $activity->attachments)) {
+            return ['success' => false, 'errors' => [__('You are not allowed to attach media files.', 'bit-crm-sales-marketing-automation')]];
+        }
+
         // An activity's owning entity is fixed at creation; never reassign it on update.
         unset($validated['entity_id']);
 

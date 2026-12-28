@@ -21,7 +21,7 @@ export interface LeadCountBySource {
 export type PendingActivityItem = Pick<
   ActivityType,
   'assigned_to' | 'assignee' | 'details' | 'due_date' | 'id' | 'title'
->
+> & { is_overdue?: boolean }
 
 export interface PendingActivityGroup {
   items: PendingActivityItem[]

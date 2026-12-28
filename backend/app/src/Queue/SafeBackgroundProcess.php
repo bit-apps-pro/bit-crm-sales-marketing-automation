@@ -49,6 +49,8 @@ abstract class SafeBackgroundProcess extends WP_Background_Process
         }
 
         $userId = get_current_user_id();
+        // Only set aside and put back unchanged; sanitizing could alter the cookie and break the login check.
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $loginCookie = $_COOKIE[LOGGED_IN_COOKIE] ?? null;
         unset($_COOKIE[LOGGED_IN_COOKIE]);
         wp_set_current_user(0);

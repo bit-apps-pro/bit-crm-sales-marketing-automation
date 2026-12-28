@@ -62,7 +62,6 @@ declare const SERVER_VARIABLES: {
   timeFormat: string
   timeZone: string
   translations?: Record<string, string>
-  uploadBaseUrl: string
   version: string
 }
 

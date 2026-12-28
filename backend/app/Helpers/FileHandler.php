@@ -18,12 +18,12 @@ class FileHandler
         }
 
         $uploadDir = trailingslashit(Config::get('UPLOAD_BASE_DIR') . '/' . trim($subDir, '/'));
-        if (!File::isExist($uploadDir)) {
-            wp_mkdir_p($uploadDir);
-        }
+        self::protectDirectory($uploadDir);
 
+        // Stored under a random name: the original one is guessable, and two
+        // uploads of the same file would overwrite each other.
         $fileName = sanitize_file_name($file['name']);
-        $filePath = $uploadDir . $fileName;
+        $filePath = $uploadDir . Uuid::generate() . '.' . strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
         if (!File::move($file['tmp_name'], $filePath, true)) {
             return Response::error(__('Failed to upload file', 'bit-crm-sales-marketing-automation'));
@@ -140,6 +140,33 @@ class FileHandler
             && File::isFile($realPath)
             && strpos($realPath, $uploadBase) === 0
             && File::isWriteable($realPath);
+    }
+
+    /**
+     * Creates the directory and blocks web access to it: deny rules for Apache
+     * and IIS, an index.php against listing. nginx ignores both, so files in
+     * it must also carry random names.
+     */
+    public static function protectDirectory(string $dir): void
+    {
+        if (!File::isExist($dir) && !wp_mkdir_p($dir)) {
+            return;
+        }
+
+        $files = [
+            '.htaccess'  => "Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
+            'web.config' => '<?xml version="1.0" encoding="UTF-8"?><configuration><system.webServer><authorization><deny users="*" /></authorization></system.webServer></configuration>',
+            'index.php'  => "<?php\n// Silence is golden.\n",
+        ];
+
+        foreach ($files as $name => $content) {
+            $path = trailingslashit($dir) . $name;
+
+            if (!File::isExist($path)) {
+                // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- writing deny rules once
+                file_put_contents($path, $content);
+            }
+        }
     }
 
     public static function isFileType(array $file, string $type)

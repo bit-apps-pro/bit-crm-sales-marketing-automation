@@ -164,6 +164,7 @@ class InvoiceService
 
             $invoiceFileName = self::generateInvoiceFileName($invoice->invoice_prefix, (int) $invoice->id);
 
+            FileHandler::protectDirectory(Config::get('UPLOAD_BASE_DIR') . self::TEMP_DIR);
             $tempDir = Config::get('UPLOAD_BASE_DIR') . self::TEMP_DIR . '/' . uniqid('', true);
             wp_mkdir_p($tempDir);
 
@@ -182,7 +183,8 @@ class InvoiceService
                 wp_delete_file($tempFile);
             }
             if ($tempDir !== null && is_dir($tempDir)) {
-                File::removeDirectory($tempDir);
+                // Recursive: add-ons such as e-invoicing add their own files here.
+                File::removeDirectory($tempDir, true);
             }
         }
 

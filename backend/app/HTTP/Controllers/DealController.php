@@ -386,7 +386,7 @@ final class DealController
         $processId = Deal::IMPORT_PREFIX . Uuid::generate();
         $totalRows = FileHandler::getCsvRecordCount($filePath);
 
-        $importId = ImportExportListService::createImportRecord($processId, Deal::MODULE_NAME, $fileName);
+        $importId = ImportExportListService::createImportRecord($processId, Deal::MODULE_NAME, $fileName, basename($filePath));
         ImportExportListService::updateRecord(
             $importId,
             [

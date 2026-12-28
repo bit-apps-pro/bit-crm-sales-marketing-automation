@@ -1909,7 +1909,7 @@ return [
 
     'Payment settings' => __('Payment settings', 'bit-crm-sales-marketing-automation'),
 
-    'Invoice payments are collected through WooCommerce. Enable "Accept invoice payments via WooCommerce" here so customers can pay this invoice at checkout.' => __('Invoice payments are collected through WooCommerce. Enable "Accept invoice payments via WooCommerce" here so customers can pay this invoice at checkout.', 'bit-crm-sales-marketing-automation'),
+    'Invoice payments are collected through your store checkout (WooCommerce or FluentCart). Turn them on here so customers can pay this invoice online.' => __('Invoice payments are collected through your store checkout (WooCommerce or FluentCart). Turn them on here so customers can pay this invoice online.', 'bit-crm-sales-marketing-automation'),
 
     'Terms' => __('Terms', 'bit-crm-sales-marketing-automation'),
 

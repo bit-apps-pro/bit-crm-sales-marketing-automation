@@ -381,7 +381,7 @@ final class LeadController
         $processId = Lead::IMPORT_PREFIX . Uuid::generate();
         $totalRows = FileHandler::getCsvRecordCount($filePath);
 
-        $importId = ImportExportListService::createImportRecord($processId, Lead::MODULE_NAME, $fileName);
+        $importId = ImportExportListService::createImportRecord($processId, Lead::MODULE_NAME, $fileName, basename($filePath));
         ImportExportListService::updateRecord(
             $importId,
             [

@@ -1,3 +1,4 @@
+import { MODULES_PLURAL } from '@common/constants/modules'
 import { cn, formatDateTime } from '@common/helpers/globalHelpers'
 import { __ } from '@common/helpers/i18nWrap'
 import {
@@ -13,6 +14,7 @@ import { type Activity as ActivityData } from '@features/tasks/shared/types'
 import { Divider, Tag, Typography } from 'antd'
 import { type ReactNode } from 'react'
 import { LuCalendar, LuEye, LuEyeOff, LuFlag, LuPaperclip, LuTimer, LuUser } from 'react-icons/lu'
+import { Link } from 'react-router'
 
 import ActivityActions from './activity-actions'
 import ActivitySkeleton from './activity-skeleton'
@@ -61,13 +63,21 @@ export default function Activity({
   }
 
   const isTask = activityType === 'task'
+  const entityPlural = activity.module ? MODULES_PLURAL[activity.module] : undefined
 
   const details: DetailRow[] = [
     {
       icon: <LuUser />,
       key: 'entity',
       label: activity.module,
-      value: <Typography.Text strong>{activity.entity_name}</Typography.Text>
+      value:
+        entityPlural && activity.entity_id ? (
+          <Link className="font-semibold" to={`/${entityPlural}/details/${activity.entity_id}`}>
+            {activity.entity_name}
+          </Link>
+        ) : (
+          <Typography.Text strong>{activity.entity_name}</Typography.Text>
+        )
     },
     {
       icon: (

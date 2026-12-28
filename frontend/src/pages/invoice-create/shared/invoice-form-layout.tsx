@@ -95,7 +95,7 @@ export default function InvoiceFormLayout({
                 label={__('Payment settings')}
                 to="/settings/invoice-settings?tab=payments"
                 tooltip={__(
-                  'Invoice payments are collected through WooCommerce. Enable "Accept invoice payments via WooCommerce" here so customers can pay this invoice at checkout.'
+                  'Invoice payments are collected through your store checkout (WooCommerce or FluentCart). Turn them on here so customers can pay this invoice online.'
                 )}
               />
             )}

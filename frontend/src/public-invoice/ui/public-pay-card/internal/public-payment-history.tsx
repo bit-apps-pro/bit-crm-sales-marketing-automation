@@ -25,6 +25,8 @@ export default function PublicPaymentHistory({
         {payments.map(payment => {
           const paymentConfig = paymentStatusConfig[payment.status]
           const refund = getPaymentRefund(payment)
+          // An attempt that was never paid charged nothing and has no date.
+          const wasPaid = payment.status === 'completed' || payment.status === 'refunded'
 
           return (
             <li className="flex items-center justify-between gap-3 py-2.5 text-sm" key={payment.id}>
@@ -39,14 +41,16 @@ export default function PublicPaymentHistory({
                     formatAmount(payment.amount)
                   )}
                 </strong>
-                {payment.charged_currency && payment.charged_currency !== payment.currency ? (
+                {wasPaid && payment.charged_currency && payment.charged_currency !== payment.currency ? (
                   <span className="block truncate text-xs text-slate-400">
                     {__('Charged')} {payment.charged_amount} {payment.charged_currency}
                   </span>
                 ) : undefined}
-                <span className="block truncate text-xs text-slate-400">
-                  {payment.paid_at ? formatDateTime(payment.paid_at) : __('Date unavailable')}
-                </span>
+                {wasPaid ? (
+                  <span className="block truncate text-xs text-slate-400">
+                    {payment.paid_at ? formatDateTime(payment.paid_at) : __('Date unavailable')}
+                  </span>
+                ) : undefined}
               </span>
 
               <span className={paymentStatusBadgeClass(payment.status)}>{paymentConfig.label}</span>

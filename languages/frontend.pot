@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
-"POT-Creation-Date: Mon Dec 14 2026 13:06:45 GMT+0600 (Bangladesh Standard "
+"POT-Creation-Date: Mon Dec 28 2026 15:25:35 GMT+0600 (Bangladesh Standard "
 "Time)\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -85,6 +85,7 @@ msgid "Partially Paid"
 msgstr ""
 
 #: frontend/src/common/constants/invoice-status.ts:18
+#: frontend/src/pages/dashboard/ui/activity-row.tsx:25
 #: frontend/src/pages/invoices/shared/status-config.ts:6
 #: frontend/src/public-invoice/ui/public-pay-card/internal/public-pay-card-helpers.ts:11
 msgid "Overdue"
@@ -192,13 +193,13 @@ msgid "All"
 msgstr ""
 
 #: frontend/src/components/features/activity-feed/shared/activity-constants.ts:17
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:152
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:162
 #: frontend/src/pages/Invoice/shared/invoice-payment-status.ts:11
 msgid "Pending"
 msgstr ""
 
 #: frontend/src/components/features/activity-feed/shared/activity-constants.ts:18
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:152
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:162
 #: frontend/src/pages/Invoice/shared/invoice-payment-status.ts:9
 msgid "Completed"
 msgstr ""
@@ -375,7 +376,7 @@ msgstr ""
 
 #: frontend/src/components/features/activity-feed/ui/activity-list-filter-page.tsx:23
 #: frontend/src/components/features/activity-feed/ui/activity-list-filter.tsx:23
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:128
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:138
 #: frontend/src/components/features/tasks/ui/task-form.tsx:110
 #: frontend/src/pages/tickets/tickets.tsx:10
 msgid "Priority"
@@ -387,7 +388,7 @@ msgid "Filter by priority"
 msgstr ""
 
 #: frontend/src/components/features/activity-feed/ui/activity-list-filter.tsx:15
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:92
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:102
 #: frontend/src/components/features/calls/ui/call-form.tsx:115
 #: frontend/src/components/features/meetings/ui/meeting-form.tsx:115
 #: frontend/src/components/features/tasks/ui/task-form.tsx:97
@@ -478,7 +479,7 @@ msgid "Edit Note"
 msgstr ""
 
 #: frontend/src/components/features/activity-feed/ui/activity-notes.tsx:39
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:54
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:56
 msgid "Select an activity"
 msgstr ""
 
@@ -502,24 +503,24 @@ msgstr ""
 msgid "Add Note"
 msgstr ""
 
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:57
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:59
 msgid "Choose an activity from the list to view its details and attachments."
 msgstr ""
 
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:98
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:108
 msgid "Client Portal"
 msgstr ""
 
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:101
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:111
 #: frontend/src/pages/imap-settings/ui/imap-item.tsx:34
 msgid "Shared"
 msgstr ""
 
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:101
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:111
 msgid "Not shared"
 msgstr ""
 
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:108
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:118
 #: frontend/src/components/features/calls/ui/call-form.tsx:98
 #: frontend/src/components/features/meetings/ui/meeting-form.tsx:98
 #: frontend/src/components/features/tasks/ui/task-form.tsx:84
@@ -528,13 +529,13 @@ msgstr ""
 msgid "Due Date"
 msgstr ""
 
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:118
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:128
 #: frontend/src/components/features/calls/ui/call-form.tsx:110
 #: frontend/src/components/features/meetings/ui/meeting-form.tsx:110
 msgid "Duration"
 msgstr ""
 
-#: frontend/src/components/features/activity-feed/ui/activity.tsx:180
+#: frontend/src/components/features/activity-feed/ui/activity.tsx:190
 #: frontend/src/components/features/attachments/attachments.tsx:46
 #: frontend/src/pages/company/company.tsx:145
 #: frontend/src/pages/contact/contact.tsx:163
@@ -3720,19 +3721,19 @@ msgstr ""
 msgid "Sample data removed successfully."
 msgstr ""
 
-#: frontend/src/pages/dashboard/ui/activity-row.tsx:24
+#: frontend/src/pages/dashboard/ui/activity-row.tsx:36
 msgid "Due:"
 msgstr ""
 
-#: frontend/src/pages/dashboard/ui/activity-row.tsx:26
+#: frontend/src/pages/dashboard/ui/activity-row.tsx:38
 msgid "—"
 msgstr ""
 
-#: frontend/src/pages/dashboard/ui/activity-row.tsx:30
+#: frontend/src/pages/dashboard/ui/activity-row.tsx:42
 msgid "Assignee:"
 msgstr ""
 
-#: frontend/src/pages/dashboard/ui/activity-row.tsx:31
+#: frontend/src/pages/dashboard/ui/activity-row.tsx:43
 msgid "Unassigned"
 msgstr ""
 
@@ -4657,9 +4658,8 @@ msgstr ""
 
 #: frontend/src/pages/invoice-create/shared/invoice-form-layout.tsx:97
 msgid ""
-"Invoice payments are collected through WooCommerce. Enable \"Accept invoice "
-"payments via WooCommerce\" here so customers can pay this invoice at "
-"checkout."
+"Invoice payments are collected through your store checkout (WooCommerce or "
+"FluentCart). Turn them on here so customers can pay this invoice online."
 msgstr ""
 
 #: frontend/src/pages/invoice-create/state/use-invoice-create-store.ts:35
@@ -5964,11 +5964,11 @@ msgstr ""
 msgid "Payment history"
 msgstr ""
 
-#: frontend/src/public-invoice/ui/public-pay-card/internal/public-payment-history.tsx:44
+#: frontend/src/public-invoice/ui/public-pay-card/internal/public-payment-history.tsx:46
 msgid "Charged"
 msgstr ""
 
-#: frontend/src/public-invoice/ui/public-pay-card/internal/public-payment-history.tsx:48
+#: frontend/src/public-invoice/ui/public-pay-card/internal/public-payment-history.tsx:51
 msgid "Date unavailable"
 msgstr ""
 

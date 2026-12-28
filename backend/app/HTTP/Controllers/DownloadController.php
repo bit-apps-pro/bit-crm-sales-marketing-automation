@@ -3,6 +3,7 @@
 namespace BitApps\Crm\HTTP\Controllers;
 
 use BitApps\Crm\HTTP\Requests\Media\DownloadMediaRequest;
+use BitApps\Crm\Services\MediaAccessService;
 
 class DownloadController
 {
@@ -11,9 +12,9 @@ class DownloadController
         $validated = $request->validated();
 
         $mediaId = (int) $validated['mediaId'];
-        $fileName = sanitize_text_field($validated['fileName']);
+        $fileName = addcslashes(sanitize_text_field($validated['fileName']), '"\\');
 
-        if ($mediaId <= 0 || empty($fileName)) {
+        if ($mediaId <= 0 || empty($fileName) || !(new MediaAccessService())->canDownload($mediaId)) {
             $this->show404();
         }
 
