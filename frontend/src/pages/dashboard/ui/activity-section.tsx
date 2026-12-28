@@ -29,7 +29,7 @@ export default function ActivitySection({ activity, href, label }: ActivitySecti
       </div>
       <div className="flex flex-col gap-2.5">
         {activity?.items.length > 0 ? (
-          activity.items.map(item => <ActivityRow item={item} key={item.id} />)
+          activity.items.map(item => <ActivityRow href={href} item={item} key={item.id} />)
         ) : (
           <Empty description={__('No pending activities')} image={Empty.PRESENTED_IMAGE_SIMPLE} />
         )}

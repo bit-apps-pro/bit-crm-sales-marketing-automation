@@ -5,7 +5,10 @@ namespace BitApps\Crm\Services;
 use BitApps\Crm\Config;
 use BitApps\Crm\Constants\HookKeys;
 use BitApps\Crm\Deps\BitApps\WPKit\Hooks\Hooks;
+use BitApps\Crm\Deps\Mpdf\Config\ConfigVariables;
+use BitApps\Crm\Deps\Mpdf\Config\FontVariables;
 use BitApps\Crm\Deps\Mpdf\HTMLParserMode as MpdfHTMLParserMode;
+use BitApps\Crm\Deps\Mpdf\Language\LanguageToFontInterface;
 use BitApps\Crm\Deps\Mpdf\Mpdf;
 use BitApps\Crm\Model\Invoice;
 use BitApps\Crm\Model\LineItem;
@@ -131,13 +134,31 @@ class InvoicePdfService
 
     private function getDefaultPdfConfig(): array
     {
+        // Outfit matches the web preview but covers Latin only; other scripts fall back to DejaVu Sans.
         return [
             'format'        => 'A4',
-            'margin_top'    => 20,
-            'margin_bottom' => 20,
-            'margin_left'   => 10,
-            'margin_right'  => 10,
-            'default_font'  => 'dejavusans'
+            'margin_top'    => 17,
+            'margin_bottom' => 17,
+            'margin_left'   => 17,
+            'margin_right'  => 17,
+            'fontDir'       => array_merge(
+                (new ConfigVariables())->getDefaults()['fontDir'],
+                [Config::get('BASEDIR') . '/resources/fonts/outfit']
+            ),
+            'fontdata' => (new FontVariables())->getDefaults()['fontdata'] + [
+                'outfit' => ['R' => 'Outfit-Regular.ttf', 'B' => 'Outfit-SemiBold.ttf'],
+            ],
+            'default_font'     => 'outfit',
+            'useSubstitutions' => true,
+            'backupSubsFont'   => ['dejavusans'],
+            'autoScriptToLang' => true,
+            'autoLangToFont'   => true,
+            'languageToFont'   => new class implements LanguageToFontInterface {
+                public function getLanguageOptions($llcc, $adobeCJK)
+                {
+                    return [false, 'dejavusans'];
+                }
+            },
         ];
     }
 }

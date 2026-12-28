@@ -155,6 +155,7 @@ Route::group(
 
         Route::get('import-export-list/index', [ImportExportListController::class, 'index']);
         Route::post('import-export-list/delete', [ImportExportListController::class, 'destroy']);
+        Route::get('import-export-list/download', [ImportExportListController::class, 'download']);
 
         Route::get('activities/index', [ActivityController::class, 'index']);
         Route::get('activities/upcoming', [ActivityController::class, 'upcoming']);

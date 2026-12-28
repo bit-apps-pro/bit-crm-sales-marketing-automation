@@ -137,6 +137,13 @@ class DashboardService
                 continue;
             }
 
+            // due_date is stored in UTC, and this raw query skips the model's site-time cast.
+            $activity->is_overdue = false;
+            if (!empty($activity->due_date)) {
+                $activity->is_overdue = $activity->due_date < gmdate('Y-m-d H:i:s');
+                $activity->due_date = get_date_from_gmt($activity->due_date);
+            }
+
             $cacheKey = $activity->module . ':' . $activity->entity_id;
 
             if (!\array_key_exists($cacheKey, $entityDataCache)) {

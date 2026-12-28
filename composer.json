@@ -84,6 +84,14 @@
           "PKSA-f7y1-63y2-26n7": {
             "reason": "isoFormat() and translatedFormat() are not called by the plugin or its dependencies. Carbon stays at 3.8.4 because 3.10+ fatals in the scoped build. Remove when Carbon is upgraded.",
             "on-audit": false
+          },
+          "PKSA-b3p7-s4gx-q5h5": {
+            "reason": "translateTimeString() and the locale parsing methods that use it are not called by the plugin or its dependencies. Carbon stays at 3.8.4 because 3.10+ fatals in the scoped build. Remove when Carbon is upgraded.",
+            "on-audit": false
+          },
+          "PKSA-nd2j-dhbc-377c": {
+            "reason": "CarbonInterval::createFromFormat() is not called by the plugin or its dependencies. Carbon stays at 3.8.4 because 3.10+ fatals in the scoped build. Remove when Carbon is upgraded.",
+            "on-audit": false
           }
         }
       }

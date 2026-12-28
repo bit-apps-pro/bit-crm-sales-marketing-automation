@@ -292,7 +292,7 @@ final class ContactController
         $processId = Contact::IMPORT_PREFIX . Uuid::generate();
         $totalRows = FileHandler::getCsvRecordCount($filePath);
 
-        $importId = ImportExportListService::createImportRecord($processId, Contact::MODULE_NAME, $fileName);
+        $importId = ImportExportListService::createImportRecord($processId, Contact::MODULE_NAME, $fileName, basename($filePath));
         ImportExportListService::updateRecord(
             $importId,
             [

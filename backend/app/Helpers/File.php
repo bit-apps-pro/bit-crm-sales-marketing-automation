@@ -182,9 +182,9 @@ final class File
         return WPFilesystem::move($source, $destination, $overwrite);
     }
 
-    public static function removeDirectory(string $path): bool
+    public static function removeDirectory(string $path, bool $recursive = false): bool
     {
-        return WPFilesystem::rmdir($path);
+        return WPFilesystem::rmdir($path, $recursive);
     }
 
     /**

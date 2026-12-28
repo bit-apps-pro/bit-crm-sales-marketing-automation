@@ -4,7 +4,7 @@ Tags: crm, sales pipeline, invoice, lead management, WooCommerce sync
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,7 +99,7 @@ Everything above is in this plugin, with no cap on records or users. These modul
 * **AI assistant** – A chat assistant on every screen that reads and updates your records, using your own Claude, OpenAI or Gemini API key.
 * **Recurring invoices** – Bill on a repeating schedule, with reminder emails and cancellation from either side.
 * **Calendar** – See tasks, meetings and calls in month, week and day views.
-* **Invoice payment links** – Clients pay through WooCommerce checkout, with full or partial payments and per-invoice payment history.
+* **Invoice payment links** – Clients pay through WooCommerce or FluentCart checkout, with full or partial payments and per-invoice payment history.
 * **[Product catalog](https://bit-crm.com/feature/product-catalog/)** – Build your own products inside the CRM instead of relying on WooCommerce.
 * **Custom fields** – Nine field types across leads, contacts, companies, deals and products, with one or two column layouts.
 * **Team access** – Assign module and action capabilities to your WordPress users.
@@ -236,6 +236,25 @@ No CRM records or personal customer data are collected. For more details about d
 * [Terms of Service](https://bit-crm.com/terms-and-conditions/)
 
 == Changelog ==
+
+= 1.6.0 (December 27, 2026) =
+* Features:
+   * FluentCart invoice payments (Pro): Customers can now pay invoices through the FluentCart checkout, in full or in part, and payments, refunds and cancelled orders update the invoice automatically.
+   * Payment store (Pro): Invoice payment settings now list WooCommerce and FluentCart side by side, let you install or activate either one there and choose the default, while each invoice can use a different store until it has a payment.
+* Improvements:
+   * Invoice PDF: Invoice PDFs now match the look of the online invoice, with the same font, sizes, colors and spacing.
+   * Dashboard: Pending activities now open with a click and show an Overdue tag when their due time has passed.
+   * Activities: The related lead, contact, company or deal shown on an activity is now a link to its page.
+   * Payment alerts (Pro): Invoice payment settings now warn you when the chosen store is inactive or has no payment method customers can use.
+* Security:
+   * Files: Attachments can now be downloaded only by people allowed to see the record they belong to, and adding files from the media library needs permission to upload files.
+   * Import and export: Import, export and temporary invoice files are now protected against direct web access, and downloading an export needs the export permission for that module.
+   * Saved passwords: Passwords for connected email and calendar accounts are now encrypted with a stronger key the next time they are saved.
+   * External requests: Requests sent to other sites through Bit CRM are now limited to administrators and can no longer reach private network addresses.
+* Fixed:
+   * Line items: Long line item descriptions are now saved in full instead of being cut off at 255 characters.
+   * Dashboard: Pending activities now show their due time in your site's timezone.
+   * Invoice payments (Pro): An old payment link now leads back to the invoice once that payment is no longer due, and double-clicking the pay button no longer creates two orders.
 
 = 1.5.0 (December 13, 2026) =
 * Features:
@@ -417,5 +436,5 @@ No CRM records or personal customer data are collected. For more details about d
 
 == Upgrade Notice ==
 
-= 1.5.0 =
-Adds support tickets in Pro, with customer replies by email link or the client portal, custom ticket statuses and a Support Agent role, and lets contact pickers search by email.
+= 1.6.0 =
+Adds invoice payments through FluentCart in Pro, matches invoice PDFs to the online invoice, and tightens security for attachments, import and export files and saved passwords. Updating is recommended for all sites.

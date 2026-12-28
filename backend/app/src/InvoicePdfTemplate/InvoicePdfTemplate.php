@@ -86,7 +86,7 @@ class InvoicePdfTemplate
     private function buildInvoiceHeader(): string
     {
         $logoHtml = !empty($this->data->businessSettings['logo_url'])
-            ? '<img src="' . esc_url($this->data->businessSettings['logo_url']) . '" style="max-width: 192px; width: auto; max-height: 128px;" alt="business logo" />'
+            ? '<img src="' . esc_url($this->data->businessSettings['logo_url']) . '" style="width: 128px;" alt="business logo" />'
             : '';
 
         $dateFormat = get_option('date_format');
@@ -103,22 +103,22 @@ class InvoicePdfTemplate
                 <td class="half-width no-border" style="padding: 0;">' . $logoHtml . '</td>
                 <td class="half-width no-border" style="padding: 0; text-align: ' . $this->endAlign . ';">
                     <h1>' . esc_html($labels['title'] ?? __('INVOICE', 'bit-crm-sales-marketing-automation')) . '</h1>
-                    <table class="no-border" style="width: 100%;">
+                    <table class="no-border meta-table" style="width: 100%;">
                         <tr>
-                            <td class="no-border" style="text-align: ' . $this->endAlign . ';"><strong>' . esc_html($labels['number'] ?? __('Invoice Number:', 'bit-crm-sales-marketing-automation')) . ' </strong></td>
+                            <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . esc_html($labels['number'] ?? __('Invoice Number:', 'bit-crm-sales-marketing-automation')) . ' </td>
                             <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . $this->escape($invoiceNumber) . '</td>
                         </tr>
                         <tr>
-                            <td class="no-border" style="text-align: ' . $this->endAlign . ';"><strong>' . esc_html__('Date:', 'bit-crm-sales-marketing-automation') . ' </strong></td>
+                            <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . esc_html__('Date:', 'bit-crm-sales-marketing-automation') . ' </td>
                             <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . $this->escape($invoiceDate) . '</td>
                         </tr>
                         <tr>
-                            <td class="no-border" style="text-align: ' . $this->endAlign . ';"><strong>' . esc_html($labels['due_date'] ?? __('Due Date:', 'bit-crm-sales-marketing-automation')) . ' </strong></td>
+                            <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . esc_html($labels['due_date'] ?? __('Due Date:', 'bit-crm-sales-marketing-automation')) . ' </td>
                             <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . $this->escape($dueDate) . '</td>
                         </tr>'
                         . (!empty($labels['hide_terms']) ? '' : '
                         <tr>
-                            <td class="no-border" style="text-align: ' . $this->endAlign . ';"><strong>' . esc_html__('Terms:', 'bit-crm-sales-marketing-automation') . ' </strong></td>
+                            <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . esc_html__('Terms:', 'bit-crm-sales-marketing-automation') . ' </td>
                             <td class="no-border" style="text-align: ' . $this->endAlign . ';">' . $this->escape($this->data->termName) . '</td>
                         </tr>') . '
                     </table>
@@ -136,7 +136,7 @@ class InvoicePdfTemplate
         $html = '';
         foreach ($this->data->invoice->top_section_notes as $note) {
             if (trim($note['value']) !== '') {
-                $html .= '<p><strong>' . $this->escape($note['label']) . '</strong></p>';
+                $html .= '<h3>' . $this->escape($note['label']) . '</h3>';
                 $html .= wp_kses_post($note['value']);
             }
         }
@@ -214,18 +214,16 @@ class InvoicePdfTemplate
 
     private function buildSenderReceiverSection(): string
     {
-        return '<table class="no-border" style="margin-bottom: 30px;">
+        return '<table class="no-border" style="margin-bottom: 20px;">
             <tr>
-                <td class="half-width no-border">
-                    <h3>' . esc_html__('From', 'bit-crm-sales-marketing-automation') . '</h3>
-                    <br/>
-                    <p>' . $this->buildBusinessInfo() . '</p>
-                </td>
-                <td class="half-width no-border">
-                    <h3>' . esc_html__('Bill To', 'bit-crm-sales-marketing-automation') . '</h3>
-                    <br/>
-                    <p>' . $this->buildContactInfo() . '</p>
-                </td>
+                <td class="party-col no-border"><h3>' . esc_html__('From', 'bit-crm-sales-marketing-automation') . '</h3></td>
+                <td class="party-gap no-border"></td>
+                <td class="party-col no-border"><h3>' . esc_html__('Bill To', 'bit-crm-sales-marketing-automation') . '</h3></td>
+            </tr>
+            <tr>
+                <td class="party-col no-border party">' . $this->buildBusinessInfo() . '</td>
+                <td class="party-gap no-border"></td>
+                <td class="party-col no-border party">' . $this->buildContactInfo() . '</td>
             </tr>
         </table>';
     }
@@ -244,22 +242,18 @@ class InvoicePdfTemplate
             ? !isset($this->totals->taxBreakdown[InvoiceService::getOtherTaxLabel()])
             : $this->totals->isExclusive;
         $hasTaxRate = $this->totals->hasTax() && (\count($this->getTaxRates()) > 1 || !$isRateInSummary);
-        $endCell = 'style="padding: 10px; text-align: ' . $this->endAlign . ';"';
+        $endCell = 'style="text-align: ' . $this->endAlign . ';"';
         $endTd = '<td style="text-align: ' . $this->endAlign . ';">';
-
-        $html = '<table class="items-table">
-            <thead>
-                <tr style="background-color: #FAFAFB;">'
-                    . ($hasReference ? '<th style="padding: 10px">' . esc_html__('Reference', 'bit-crm-sales-marketing-automation') . '</th>' : '')
-                    . '<th width="40%" style="padding: 10px">' . esc_html__('Item', 'bit-crm-sales-marketing-automation') . '</th>
-                    <th ' . $endCell . '>' . esc_html__('Price', 'bit-crm-sales-marketing-automation') . '</th>
-                    <th ' . $endCell . '>' . esc_html__('Qty', 'bit-crm-sales-marketing-automation') . '</th>'
-                    . ($hasDiscount ? '<th ' . $endCell . '>' . esc_html__('Discount (%)', 'bit-crm-sales-marketing-automation') . '</th>' : '')
-                    . ($hasTaxRate ? '<th ' . $endCell . '>' . esc_html__('Tax (%)', 'bit-crm-sales-marketing-automation') . '</th>' : '')
-                    . '<th ' . $endCell . '>' . esc_html__('Amount', 'bit-crm-sales-marketing-automation') . '</th>
-                </tr>
-            </thead>
-            <tbody>';
+        $html = '';
+        // Longest text per column besides Item, in characters; headers count too.
+        $longest = array_filter([
+            'reference' => $hasReference ? mb_strlen(__('Reference', 'bit-crm-sales-marketing-automation')) : null,
+            'price'     => mb_strlen(__('Price', 'bit-crm-sales-marketing-automation')),
+            'qty'       => mb_strlen(__('Qty', 'bit-crm-sales-marketing-automation')),
+            'discount'  => $hasDiscount ? mb_strlen(__('Discount (%)', 'bit-crm-sales-marketing-automation')) : null,
+            'tax'       => $hasTaxRate ? mb_strlen(__('Tax (%)', 'bit-crm-sales-marketing-automation')) : null,
+            'amount'    => mb_strlen(__('Amount', 'bit-crm-sales-marketing-automation')),
+        ], static fn ($length) => $length !== null);
 
         foreach ($lineItems as $lineItem) {
             $unitPrice = (float) ($lineItem['unit_price_in_deal_currency'] ?? 0);
@@ -273,21 +267,47 @@ class InvoicePdfTemplate
                 ? number_format((int) $quantity)
                 : number_format($quantity, 2);
 
+            $priceFormatted = $this->formatCurrency($unitPrice, false);
+            $amountFormatted = $this->formatCurrency($afterDiscount, false);
+
+            foreach (['reference' => (string) ($lineItem['product_code'] ?? ''), 'price' => $priceFormatted, 'qty' => $qtyFormatted, 'discount' => (string) $discountPercentage, 'tax' => (string) $taxRate, 'amount' => $amountFormatted] as $column => $text) {
+                if (isset($longest[$column])) {
+                    $longest[$column] = max($longest[$column], mb_strlen(html_entity_decode($text)));
+                }
+            }
+
             $html .= '<tr>'
                 . ($hasReference ? '<td>' . $this->escape((string) ($lineItem['product_code'] ?? '')) . '</td>' : '')
                 . '<td>
                     <strong>' . $this->escape($lineItem['product_name']) . '</strong>'
                     . (!empty($lineItem['description']) ? '<p class="description">' . $this->escape($lineItem['description']) . '</p>' : '')
                     . '</td>
-                ' . $endTd . $this->formatCurrency($unitPrice, false) . '</td>
+                ' . $endTd . $priceFormatted . '</td>
                 ' . $endTd . $qtyFormatted . '</td>'
                 . ($hasDiscount ? $endTd . $this->escape((string) $discountPercentage) . '</td>' : '')
                 . ($hasTaxRate ? $endTd . $this->escape((string) $taxRate) . '</td>' : '')
-                . $endTd . $this->formatCurrency($afterDiscount, false) . '</td>
+                . $endTd . $amountFormatted . '</td>
             </tr>';
         }
 
-        return $html . '</tbody></table>';
+        // Item gets 40% as in the preview, unless the other columns (~8px a character + padding) need
+        // more than the 400px left: mPDF would then shrink the whole table's font instead of the column.
+        $otherColumnsWidth = array_sum(array_map(static fn ($length) => $length * 8 + 16, $longest));
+        $itemWidth = $otherColumnsWidth <= 400 ? ' width="40%"' : '';
+
+        return '<table class="items-table">
+            <thead>
+                <tr style="background-color: #FAFAFB;">'
+                    . ($hasReference ? '<th>' . esc_html__('Reference', 'bit-crm-sales-marketing-automation') . '</th>' : '')
+                    . '<th' . $itemWidth . '>' . esc_html__('Item', 'bit-crm-sales-marketing-automation') . '</th>
+                    <th ' . $endCell . '>' . esc_html__('Price', 'bit-crm-sales-marketing-automation') . '</th>
+                    <th ' . $endCell . '>' . esc_html__('Qty', 'bit-crm-sales-marketing-automation') . '</th>'
+                    . ($hasDiscount ? '<th ' . $endCell . '>' . esc_html__('Discount (%)', 'bit-crm-sales-marketing-automation') . '</th>' : '')
+                    . ($hasTaxRate ? '<th ' . $endCell . '>' . esc_html__('Tax (%)', 'bit-crm-sales-marketing-automation') . '</th>' : '')
+                    . '<th ' . $endCell . '>' . esc_html__('Amount', 'bit-crm-sales-marketing-automation') . '</th>
+                </tr>
+            </thead>
+            <tbody>' . $html . '</tbody></table>';
     }
 
     /** @return array<int, float> the distinct line tax rates */
@@ -380,7 +400,7 @@ class InvoicePdfTemplate
         $html = '';
 
         foreach ($this->data->taxNotes as $note) {
-            $html .= '<p style="margin: 6px 0 0; color: #666; text-align: ' . $this->endAlign . ';">' . $this->escape($note) . '</p>';
+            $html .= '<p class="tax-note" style="text-align: ' . $this->endAlign . ';">' . $this->escape($note) . '</p>';
         }
 
         return $html;
@@ -392,10 +412,10 @@ class InvoicePdfTemplate
             return '';
         }
 
-        $html = '<div style="margin-top: 30px;">';
+        $html = '<div style="margin-top: 20px;">';
         foreach ($this->data->invoice->bottom_section_notes as $note) {
             if (trim($note['value']) !== '') {
-                $html .= '<p><strong>' . $this->escape($note['label']) . '</strong></p>';
+                $html .= '<h3>' . $this->escape($note['label']) . '</h3>';
                 $html .= wp_kses_post($note['value']);
             }
         }

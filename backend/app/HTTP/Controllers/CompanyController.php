@@ -311,7 +311,7 @@ final class CompanyController
         $processId = Company::IMPORT_PREFIX . Uuid::generate();
         $totalRows = FileHandler::getCsvRecordCount($filePath);
 
-        $importId = ImportExportListService::createImportRecord($processId, Company::MODULE_NAME, $fileName);
+        $importId = ImportExportListService::createImportRecord($processId, Company::MODULE_NAME, $fileName, basename($filePath));
         ImportExportListService::updateRecord(
             $importId,
             [

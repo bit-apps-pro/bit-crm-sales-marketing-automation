@@ -8,11 +8,15 @@ use BitApps\Crm\Model\ImportExportList;
 
 class ImportExportListService
 {
-    public static function createImportRecord(string $processId, string $module, string $fileName): int
+    /**
+     * @param string $fileName   the name the user uploaded, shown in the list
+     * @param string $storedName the random name the file is stored under
+     */
+    public static function createImportRecord(string $processId, string $module, string $fileName, string $storedName = ''): int
     {
         $relativePath = FileHandler::getRelativeUploadPath(ImportExportList::IMPORT_DIR);
 
-        $csvPath = $relativePath . $fileName;
+        $csvPath = $relativePath . ($storedName ?: $fileName);
 
         $import = ImportExportList::insert(
             [
